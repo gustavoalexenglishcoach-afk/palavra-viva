@@ -1,0 +1,2 @@
+[functions.projection-viewer]
+verify_jwt = false
