@@ -79,3 +79,60 @@
  .presentation-body{margin-top:20px}
  .presentation-stage:fullscreen{padding:3vh 4vw}
 }
+
+
+/* IDE APP inspired visual system — Palavra Viva */
+:root{color-scheme:dark;--pv-bg:#0b0e12;--pv-panel:#141920;--pv-panel-2:#1a2029;--pv-line:#29313b;--pv-text:#f2f0e9;--pv-muted:#9aa3ae;--pv-gold:#d6ad55;--pv-gold-soft:#f0d28b}
+html,body,#root{min-height:100%;background:var(--pv-bg);color:var(--pv-text)}
+body{background:radial-gradient(ellipse at 50% -25%,#28303b 0%,#0b0e12 58%) fixed}
+.app-shell{background:transparent;color:var(--pv-text)}
+.sidebar{background:#10151c;border-right:1px solid var(--pv-line);color:#f4f1e9;box-shadow:12px 0 36px #0003}
+.brand{padding-bottom:30px}.brand-mark{background:linear-gradient(145deg,#f2d48c,#b88c3f);color:#171a1f;box-shadow:0 5px 22px #d6ad5528}
+.brand strong{color:#fff;font-size:20px}.brand small{color:#b5a47e;letter-spacing:1.2px}
+.workspace-label,.eyebrow{color:#b99a5b}
+.nav-item{color:#aab2bd;border:1px solid transparent;transition:.18s ease}
+.nav-item:hover,.nav-item.selected{background:#242a32;border-color:#343c47;color:#fff}
+.nav-item.selected{box-shadow:inset 3px 0 var(--pv-gold)}
+.nav-count{background:#383124;color:#f0d28b}
+.holyrics-card{background:#1b222b;border-color:#343b44}.holyrics-icon{background:#302a1e;color:var(--pv-gold)}
+.profile{border-color:#303843}.profile small{color:#9aa3ae}.avatar{background:linear-gradient(145deg,#f2d48c,#b88c3f);color:#171a1f}
+.main{background:transparent}.topbar{background:#10151ceF;border-color:#29313b;backdrop-filter:blur(16px)}
+.crumb{color:#818b98}.crumb b{color:#f1eee7}.top-actions{color:#aab2bd}.cloud-status{color:#9ba5b0}.cloud-status i{background:#b4a06d}
+.icon-btn,.menu-btn,.mobile-close{color:#c0c5cc}
+.content{max-width:1160px}
+h1,.h1{color:#f4f1e9}.welcome-row p,.page-heading p{color:#9aa3ae}
+.hero{background:linear-gradient(115deg,#1d232c,#30302b 70%,#473a24);border:1px solid #45402f;box-shadow:0 18px 55px #0003}
+.hero-tag{color:#e5c57d}.hero h2{color:#fff}.hero p{color:#c1c3c5}
+.hero-button{border-color:#8d7951;background:#d6ad5514;color:#f6e7c2}.hero-button:hover{background:#d6ad5528}
+.art-circle{border-color:#d6ad5555;color:#e4c276;background:radial-gradient(circle,#d6ad5520,transparent 70%)}
+.art-verse{color:#eee5d1}.art-verse small{color:#e5c57d}
+.section-title h2{color:#f1eee7}.section-title p{color:#8f99a5}
+.stat-card,.sermon-list,.editor-card,.reading-card,.coming-card{background:linear-gradient(145deg,#171d25,#12171e);border-color:#2c343e;box-shadow:0 12px 32px #0002}
+.stat-card>span,.stat-card small{color:#a1aab4}.stat-card strong{color:#f4e5c2}
+.stat-icon.blue{background:#202d3b;color:#91b4d2}.stat-icon.gold{background:#332b1d;color:#e0bd73}.stat-icon.green{background:#1d3029;color:#8cc5a4}
+.sermon-row{background:transparent;border-color:#29313a;color:#eee}.sermon-row:hover{background:#202731}
+.sermon-info b{color:#f0eee8}.sermon-info span{color:#929ca8}
+.sermon-symbol{background:#252c35;color:#d4b36e}
+.pill.draft{background:#352d20;color:#e4c27a}.pill.done{background:#203329;color:#91c5a2}
+.text-button,.back-link{color:#d7b66e}.row-arrow{color:#87919d}
+.search-box{background:#171d25;border-color:#303944;color:#aab3bd}.search-box input{background:transparent;color:#f2f0e9}.search-box input::placeholder{color:#78838f}
+.editor-card label{color:#c4b58f}.editor-card input,.editor-card textarea,.editor-card select,.structured-textarea{background:#10161d;border-color:#343d48;color:#f1eee7}
+.editor-card input::placeholder,.editor-card textarea::placeholder{color:#727e8a}
+.editor-card input:focus,.editor-card textarea:focus{border-color:#b99a5b;box-shadow:0 0 0 3px #d6ad5515}
+.editor-divider{background:#303842}.editor-toolbar b,.editor-section-heading b{color:#f0ede5}
+.editor-toolbar span,.editor-foot,.editor-section-heading span{color:#929ca8}
+.outline-number{background:#332d22;color:#e6c57c}.add-point{background:#252a30;border-color:#4a4437;color:#e5c57d}.add-point:hover{background:#343027}
+.remove-point{background:#382522;color:#e0a39a}
+.preview-button{background:#222932;border-color:#414a54;color:#e4c47b}.preview-button:hover{background:#303842}
+.reading-topline{color:#d6ad55}.reading-card>h2{color:#f4f0e7}.reading-meta{color:#9aa3ae;border-color:#303842}
+.reading-section h3{color:#e4c47b}
+.coming-icon{background:#302b21;color:#d6ad55}.coming-card h2{color:#f2eee5}.coming-card p{color:#9aa3ae}
+.primary{background:linear-gradient(135deg,#e4c47b,#b88c3f);color:#17191d;box-shadow:0 7px 20px #c49b4a24}
+.primary:hover{background:linear-gradient(135deg,#f0d28b,#c69a4c);color:#17191d}
+.primary:disabled{opacity:.55}
+footer{border-color:#29313b;color:#7e8995}footer span{color:#d6ad55}
+.empty{color:#8994a0}
+.presentation-stage{border:1px solid #343b43;box-shadow:0 20px 60px #0005}
+.notice,.scrim{backdrop-filter:blur(8px)}
+@media(max-width:800px){.sidebar{background:#10151c;border-color:#303842}.scrim{background:#000a}}
+@media(max-width:560px){.hero{background:linear-gradient(145deg,#1d232c,#353027)}.stat-card{background:linear-gradient(145deg,#171d25,#12171e)}}
