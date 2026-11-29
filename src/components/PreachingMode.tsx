@@ -19,7 +19,7 @@ export default function PreachingMode({ title, theme, baseText, introduction, po
     ...(introduction.trim() ? [{ title: 'Introdução', body: introduction }] : []),
     ...points.map((body, index) => ({ title: `Tópico ${index + 1}`, body, details: topicDetails[index] || null })).filter(section => section.body.trim() || Object.values(section.details || {}).some(value => value.trim())),
     ...(conclusion.trim() ? [{ title: 'Conclusão', body: conclusion }] : [])
-  ], [introduction, points, conclusion]);
+  ], [introduction, points, topicDetails, conclusion]);
   const [index, setIndex] = useState(0);
   const [minutes, setMinutes] = useState(40);
   const [seconds, setSeconds] = useState(0);
