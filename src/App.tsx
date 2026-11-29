@@ -79,7 +79,7 @@ export default function App(){
  const [authMessage,setAuthMessage]=useState('');
  const [authBusy,setAuthBusy]=useState(false);
  const [page,setPage]=useState('Início');
- const [sermons,setSermons]=useState<Sermon[]>(()=>isDemo?[{id:'demo-sermon-1',user_id:'demo',title:'A fé que permanece',theme:'Fé e confiança',date:'29 nov. 2026',status:'Rascunho',content:JSON.stringify({format:'palavra-viva-v1',sermonType:'Expositiva',baseText:'Hebreus 11:1',objective:'Mostrar que a fé permanece mesmo quando não vemos o resultado.',introduction:'A fé nos mantém firmes nas promessas de Deus.',points:['A fé nasce na Palavra','A fé fortalece nossa caminhada','A fé nos ensina a perseverar'],topicDetails:[],conclusion:'Continue confiando: Deus permanece fiel.',references:'',notes:''})}]:[]);
+ const [sermons,setSermons]=useState<Sermon[]>(()=>isDemo?[{id:'demo-sermon-1',user_id:'demo',title:'A fé que permanece',theme:'Fé e confiança',date:'29 nov. 2026',created_at:'2026-11-29T12:00:00.000Z',status:'Rascunho',content:JSON.stringify({format:'palavra-viva-v1',sermonType:'Expositiva',baseText:'Hebreus 11:1',objective:'Mostrar que a fé permanece mesmo quando não vemos o resultado.',introduction:'A fé nos mantém firmes nas promessas de Deus.',points:['A fé nasce na Palavra','A fé fortalece nossa caminhada','A fé nos ensina a perseverar'],topicDetails:[],conclusion:'Continue confiando: Deus permanece fiel.',references:'',notes:''})}]:[]);
  const [active,setActive]=useState<Sermon|null>(null);
  const [query,setQuery]=useState('');
  const [mobile,setMobile]=useState(false);
