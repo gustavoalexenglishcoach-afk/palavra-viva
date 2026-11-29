@@ -1,20 +1,22 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Pause, Play, RotateCcw, Timer, X } from 'lucide-react';
 
+type TopicDetails = { observation:string; application:string; illustration:string; keyPhrase:string; bibleVerse:string };
 type Props = {
   title: string;
   theme: string;
   baseText: string;
   introduction: string;
   points: string[];
+  topicDetails: TopicDetails[];
   conclusion: string;
   onClose: () => void;
 };
 
-export default function PreachingMode({ title, theme, baseText, introduction, points, conclusion, onClose }: Props) {
+export default function PreachingMode({ title, theme, baseText, introduction, points, topicDetails, conclusion, onClose }: Props) {
   const sections = useMemo(() => [
     ...(introduction.trim() ? [{ title: 'Introdução', body: introduction }] : []),
-    ...points.filter(point => point.trim()).map((body, index) => ({ title: `Tópico ${index + 1}`, body })),
+    ...points.filter(point => point.trim() || Object.values(topicDetails[index] || {}).some(value => value.trim())).map((body, index) => ({ title: `Tópico ${index + 1}`, body, details: topicDetails[index] || null })),
     ...(conclusion.trim() ? [{ title: 'Conclusão', body: conclusion }] : [])
   ], [introduction, points, conclusion]);
   const [index, setIndex] = useState(0);
@@ -63,7 +65,7 @@ export default function PreachingMode({ title, theme, baseText, introduction, po
         <span>{sections.length ? `Parte ${index + 1} de ${sections.length}` : 'Sem tópicos cadastrados'}</span>
       </div>
       <section className="preaching-content">
-        {active ? <><div className="preaching-section-label">{active.title}</div><div className="preaching-body">{active.body}</div></> : <p>Esta mensagem ainda não possui introdução, tópicos ou conclusão preenchidos.</p>}
+        {active ? <><div className="preaching-section-label">{active.title}</div><div className="preaching-body">{active.body}</div>{active.details && <div className="preaching-topic-details">{([['Observação',active.details.observation],['Aplicação',active.details.application],['Ilustração',active.details.illustration],['Frase-chave',active.details.keyPhrase],['Referência bíblica',active.details.bibleVerse]] as const).filter(([,value])=>value.trim()).map(([label,value])=><div className="preaching-detail" key={label}><b>{label}</b><p>{value}</p></div>)}</div>}</> : <p>Esta mensagem ainda não possui introdução, tópicos ou conclusão preenchidos.</p>}
       </section>
       <div className="preaching-navigation">
         <button onClick={() => setIndex(value => Math.max(0, value - 1))} disabled={index === 0}><ChevronLeft/> Anterior</button>
