@@ -10,3 +10,39 @@
 .preaching-bible-reader .bible-toolbar{grid-template-columns:1.4fr 1fr .6fr}
 .preaching-bible-reader .bible-verses{max-height:42vh;overflow:auto}
 @media(max-width:700px){.preaching-bible-backdrop{padding:8px}.preaching-bible-reader{width:100%;max-height:96vh;padding:15px}.preaching-bible-reader .bible-toolbar{grid-template-columns:1fr 1fr}.preaching-bible-reader .chapter-select{grid-column:1/-1}}
+
+
+/* Projeção sincronizada entre dispositivos */
+.projection-page{max-width:1100px}
+.projection-card{max-width:680px;margin:26px auto;padding:34px;background:#fff;border:1px solid #e7e4dc;border-radius:18px;box-shadow:0 12px 35px #1d30400b}
+.projection-card-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:15px;background:#f3ead7;color:#a27a32}
+.projection-card h2{font:800 24px Manrope;color:#1c2e43;margin:18px 0 8px}
+.projection-card>p{color:#788596;font-size:14px;line-height:1.6}
+.projection-form{display:grid;gap:10px;margin-top:22px}
+.projection-form label{font-size:12px;font-weight:800;color:#526174}
+.projection-form input,.projection-form select,.projection-form textarea{width:100%;padding:12px;border:1px solid #dfe5e9;border-radius:9px;background:#fff;color:#26364a}
+.projection-form textarea{min-height:100px;resize:vertical}
+.projection-form .primary,.projection-card .primary,.projection-card .secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:9px;border:0;cursor:pointer;font-weight:700}
+.projection-divider{text-align:center;color:#a0a8b2;font-size:10px;font-weight:800;letter-spacing:1.3px;margin:28px 0 4px}
+.projection-live{display:flex;align-items:center;gap:8px;color:#2b8a66;font-size:11px;font-weight:900;letter-spacing:1.5px}
+.projection-code-label{margin-top:24px;color:#8a929d;font-size:10px;font-weight:900;letter-spacing:1.5px}
+.projection-code{font:900 54px Manrope;letter-spacing:9px;color:#1e3047;margin:6px 0 14px}
+.projection-url{overflow-wrap:anywhere;background:#f4f5f6;padding:12px;border-radius:8px;color:#536579;font-size:12px;margin:8px 0 12px}
+.projection-card .secondary{background:#edf0f2;color:#34465a}
+.projection-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 18px;padding-top:20px;border-top:1px solid #edf0f2}
+.projection-controls button{display:inline-flex;align-items:center;gap:5px}
+.projection-controls span{font-size:12px;color:#697789;font-weight:700}
+.projection-stop{display:flex;align-items:center;gap:7px;margin:14px auto 0;border:0;background:transparent;color:#a35d5d;cursor:pointer}
+.projection-message{color:#a35d5d;text-align:center;font-size:13px}
+.projection-footnote{text-align:center;color:#929ba7;font-size:11px;line-height:1.6;max-width:680px;margin:20px auto}
+.projection-screen{min-height:100vh;background:radial-gradient(ellipse at 50% 15%,#233d59,#091522 72%);color:white;display:grid;place-items:center;padding:5vw;position:relative}
+.projection-slide{text-align:center;width:min(1300px,100%);white-space:pre-wrap}
+.projection-slide .projection-kicker{font-size:clamp(13px,1.6vw,22px);letter-spacing:4px;color:#d8b66f;text-transform:uppercase;font-weight:800}
+.projection-slide h1{font:800 clamp(38px,6vw,82px) Manrope;line-height:1.08;margin:28px 0;color:#fff}
+.projection-slide p{font:500 clamp(23px,3.5vw,46px)/1.45 Manrope;color:#f3f0e8;max-width:1150px;margin:0 auto}
+.projection-counter{position:absolute;bottom:25px;right:32px;color:#ffffff80;font-size:13px}
+.projection-screen>.projection-live{position:absolute;top:28px;left:32px;color:#d8b66f}
+.projection-wait{text-align:center;color:#e8e4db}
+.projection-wait h1{font:800 36px Manrope;margin:20px 0 8px}
+.projection-wait p{color:#c3cbd3}
+@media(max-width:650px){.projection-card{padding:22px 18px;margin:18px auto}.projection-code{font-size:42px;letter-spacing:6px}.projection-controls{flex-wrap:wrap}.projection-controls span{order:3;width:100%;text-align:center}}
