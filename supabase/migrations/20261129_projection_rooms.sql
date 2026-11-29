@@ -14,9 +14,8 @@ alter table public.projection_rooms enable row level security;
 drop policy if exists "Owners manage projection rooms" on public.projection_rooms;
 create policy "Owners manage projection rooms" on public.projection_rooms
   for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+-- Leitor do telão entra com a mesma conta proprietária; não expomos as salas publicamente.
 drop policy if exists "Anyone can view active projection by code" on public.projection_rooms;
-create policy "Anyone can view active projection by code" on public.projection_rooms
-  for select to anon, authenticated using (active = true);
 create index if not exists projection_rooms_code_active_idx on public.projection_rooms(code, active);
 do $$
 begin
