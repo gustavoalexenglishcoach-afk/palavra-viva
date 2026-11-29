@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Pause, Play, RotateCcw, Timer, X } from 'lucide-react';
 
 type TopicDetails = { observation:string; application:string; illustration:string; keyPhrase:string; bibleVerse:string };
+type PreachingSection = { title:string; body:string; details?:TopicDetails|null };
 type Props = {
   title: string;
   theme: string;
@@ -14,9 +15,9 @@ type Props = {
 };
 
 export default function PreachingMode({ title, theme, baseText, introduction, points, topicDetails, conclusion, onClose }: Props) {
-  const sections = useMemo(() => [
+  const sections = useMemo<PreachingSection[]>(() => [
     ...(introduction.trim() ? [{ title: 'Introdução', body: introduction }] : []),
-    ...points.filter(point => point.trim() || Object.values(topicDetails[index] || {}).some(value => value.trim())).map((body, index) => ({ title: `Tópico ${index + 1}`, body, details: topicDetails[index] || null })),
+    ...points.map((body, index) => ({ title: `Tópico ${index + 1}`, body, details: topicDetails[index] || null })).filter(section => section.body.trim() || Object.values(section.details || {}).some(value => value.trim())),
     ...(conclusion.trim() ? [{ title: 'Conclusão', body: conclusion }] : [])
   ], [introduction, points, conclusion]);
   const [index, setIndex] = useState(0);
