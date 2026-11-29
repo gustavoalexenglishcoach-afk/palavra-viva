@@ -616,3 +616,15 @@ footer span{color:#f4c400}
  .presentation-controls>span{order:3;width:100%;text-align:center}
  .presentation-control-actions{width:100%;justify-content:space-between}
 }
+
+.main:has(.reference-editor-card),.main:has(.presentation-editor-card){background:#090c13}
+.main:has(.reference-editor-card) .topbar,.main:has(.presentation-editor-card) .topbar{background:#0d111a;border-color:#272e3b;color:#dce1e9}
+.main:has(.reference-editor-card) .crumb,.main:has(.presentation-editor-card) .crumb{color:#8f9bad}
+.main:has(.reference-editor-card) .crumb b,.main:has(.presentation-editor-card) .crumb b{color:#f0f2f6}
+.main:has(.reference-editor-card) footer,.main:has(.presentation-editor-card) footer{background:#090c13;border-color:#252c38;color:#7e899b}
+.main:has(.presentation-editor-card) .editor-page>.page-heading h1{color:#f2f4f8}
+.main:has(.presentation-editor-card) .editor-page>.page-heading p{color:#9ba5b4}
+.presentation-editor-card .add-point{background:#282319;color:#f2c53e;border-color:#67552e}
+.presentation-editor-card .editor-section-heading b,.presentation-editor-card b{color:#f2c53e}
+.presentation-editor-card .editor-section-heading span{color:#929bad}
+.slide-edit-card .remove-point{background:#352625;color:#e7a29b}
