@@ -273,3 +273,153 @@ footer span{color:#b79b64}
  .editor-card{padding:19px}
  .welcome-row,.page-heading{gap:15px}
 }
+
+
+/* IDE APP reference rebuild — tablet-first navigation and workspace */
+:root{
+ --pv-bg:#090b12;--pv-panel:#111521;--pv-panel-2:#171d2b;--pv-line:#252c3b;
+ --pv-text:#f4f5f8;--pv-muted:#929bad;--pv-yellow:#f4c400;--pv-yellow-2:#ffda35;
+ color-scheme:dark;
+}
+html,body,#root{min-height:100%;background:#090b12;color:#f4f5f8}
+body{background:radial-gradient(ellipse at 50% -20%,#20283a 0%,#090b12 54%);color:#f4f5f8}
+.app-shell{min-height:100vh;background:transparent;color:#f4f5f8}
+.sidebar{background:#0d111b;border-right:1px solid #252c3b}
+.brand strong{color:#fff}.brand small{color:#a9b0c0}
+.brand-mark{background:linear-gradient(145deg,#ffe45b,#d8a900);color:#111521}
+.workspace-label,.eyebrow{color:#e6bd1b}
+.nav-item{color:#aeb6c6;border-radius:10px}
+.nav-item.selected{background:#282313;color:#ffdf46;box-shadow:inset 0 -2px #f4c400}
+.nav-item.selected svg{color:#f4c400}
+.holyrics-card{background:#151b28;border:1px solid #30394b}
+.holyrics-icon{background:#f4c400;color:#171b25}
+.holyrics-card b,.profile b{color:#f4f5f8}
+.holyrics-card small,.profile small{color:#9da7b9}
+.status-dot{background:#e8c21c;box-shadow:0 0 0 4px #e8c21c20}
+.profile{border-color:#252c3b}
+.avatar{background:#f4c400;color:#161923}
+.main{background:transparent;margin-left:268px;min-width:0}
+.topbar{background:#0d111bdc;border-bottom:1px solid #252c3b;color:#aeb6c6}
+.crumb{color:#8791a4}.crumb b{color:#fff}
+.cloud-status{color:#9da7b9}.cloud-status i{background:#63c78b}
+.icon-btn{background:#171d2b;border-color:#30394b;color:#c7cede}
+.content{width:min(1160px,92%);margin:30px auto 58px}
+h1,.h1{color:#f7f7fa}.welcome-row p,.page-heading p{color:#9ca6b8}
+.primary{background:#f4c400;color:#151821;border-radius:8px;box-shadow:0 6px 20px #f4c40020;font-weight:800}
+.primary:hover{background:#ffda35;color:#111}
+.hero{min-height:210px;border:1px solid #3c3420;border-radius:15px;padding:27px 30px;background:radial-gradient(circle at 78% 25%,#594b19 0,transparent 34%),linear-gradient(110deg,#171c2a,#252333 68%,#30291b);box-shadow:0 16px 38px #0005}
+.hero:after{opacity:.12}
+.hero-tag{color:#f4d23e}
+.hero h2{color:#fff;font-size:clamp(22px,2.4vw,30px)}
+.hero p{color:#b9c0ce}
+.hero-button{background:#f4c400;color:#161923;border:0;font-weight:800}
+.hero-button:hover{background:#ffda35}
+.art-circle{border-color:#f4c40055;color:#f4d33e}
+.art-verse{color:#e8e4d8}.art-verse small{color:#f4d33e}
+.section-title h2{color:#f4f5f8}.section-title p{color:#8993a6}
+.stats{gap:12px}
+.stat-card,.sermon-list,.editor-card,.reading-card,.coming-card,.bible-toolbar,.bible-verses,.bible-favorites{
+ background:#111723;border:1px solid #283143;border-radius:12px;box-shadow:0 9px 24px #0003;color:#f4f5f8
+}
+.stat-card{min-height:116px;padding:16px}
+.stat-card>span,.stat-card small{color:#9da7b9}
+.stat-card strong{color:#f4c400}
+.stat-icon.blue,.stat-icon.green{background:#202c30;color:#7ad5a2}
+.stat-icon.gold{background:#302a18;color:#f4c400}
+.sermon-row{background:transparent;border-color:#252d3d;color:#f4f5f8}
+.sermon-row:hover{background:#1a2130}
+.sermon-info b{color:#f4f5f8}.sermon-info span{color:#9da7b9}
+.sermon-symbol{background:#242a37;color:#f4c400}
+.draft{background:#332c17;color:#f1d36b}.done{background:#193329;color:#83d7a8}
+.row-arrow{color:#758096}
+.search-box{background:#111723;border:1px solid #30394b;color:#9da7b9;border-radius:9px}
+.search-box input{color:#fff}
+.editor-card{padding:25px}
+.editor-card label,.editor-section-heading b{color:#f0f2f7}
+.editor-section-heading span{color:#929bad}
+.editor-card input,.editor-card textarea,.editor-card select,.structured-textarea{
+ background:#0b101a;border:1px solid #30394b;color:#f4f5f8;border-radius:8px
+}
+.editor-card input:focus,.editor-card textarea:focus,.editor-card select:focus,.structured-textarea:focus{border-color:#e4bd13;box-shadow:0 0 0 3px #f4c40020;background:#0e1420}
+.editor-card input::placeholder,.editor-card textarea::placeholder,.structured-textarea::placeholder{color:#687387}
+.editor-divider{background:#2b3343}
+.topic-card{background:#151c29;border-color:#30394b}
+.topic-card-heading b{color:#f4f5f8}
+.outline-number{background:#302a18;color:#f4c400}
+.add-point,.preview-button{background:#1c2331;border:1px solid #3a4354;color:#f4d34a}
+.add-point:hover,.preview-button:hover{background:#292f3d}
+.remove-point{background:#352125;color:#e99a9a}
+.reading-card{color:#e8eaf0}
+.reading-card>h2{color:#fff}.reading-topline{color:#f4c400}
+.reading-meta{border-color:#30394b;color:#aab3c3}
+.reading-section h3{color:#e7c52d}
+.reading-section p,.reading-points{color:#d6dbe5}
+.reading-notes{background:#1b2130}
+.back-link,.text-button{color:#e8c32a}
+footer{border-color:#252c3b;color:#737e91}
+footer span{color:#f4c400}
+.notice,.empty{color:#a6afbf}
+.bible-reader{color:#f4f5f8}
+.bible-intro h2,.bible-reading-head h3{color:#fff}
+.bible-intro p,.bible-footnote{color:#9da7b9}
+.bible-book-icon{background:#302a18;color:#f4c400}
+.bible-toolbar{background:#111723;border-color:#30394b}
+.bible-version label{color:#aab3c3}
+.bible-version select{background:#0b101a;border-color:#30394b;color:#f4f5f8}
+.bible-tabs{border-color:#30394b}
+.bible-tabs button{color:#9da7b9}.bible-tabs button.active{color:#f4c400;border-color:#f4c400}
+.bible-tabs span,.verse-number{background:#252d3d;color:#e8c936}
+.bible-verses{background:#111723;border-color:#30394b}
+.bible-verse{border-color:#252d3b}.bible-verse.marked{background:#282515}
+.bible-verse p{color:#e4e7ed}
+.chapter-arrows button{background:#171d2b;border-color:#30394b;color:#e8c936}
+.bible-favorites h3{color:#f4f5f8}
+.bible-alert{background:#2b2616;border-color:#51451d;color:#f0d36b}
+.projection-card{background:#111723;border-color:#30394b;color:#f4f5f8}
+.projection-card h2{color:#fff}.projection-card>p{color:#aab3c3}
+.projection-form label{color:#dce0e8}
+.projection-form input,.projection-form select,.projection-form textarea{background:#0b101a;border-color:#30394b;color:#fff}
+.projection-code{color:#f4c400}.projection-url{background:#0b101a;color:#c3cad7}
+.projection-card .secondary{background:#242c3b;color:#f1d24c}
+.projection-controls{border-color:#30394b}.projection-controls span{color:#aab3c3}
+.coming-icon{background:#302a18;color:#f4c400}
+.notice{background:#282515!important;color:#f0d36b!important}
+@media(max-width:1100px){
+ .sidebar{position:fixed;z-index:50;left:0;right:0;bottom:0;top:auto;width:100%;height:76px;padding:0 10px calc(env(safe-area-inset-bottom) + 4px);border-right:0;border-top:1px solid #30394b;background:#0d111bf5;box-shadow:0 -12px 35px #0007;display:flex;align-items:center;justify-content:center}
+ .brand,.workspace-label,.sidebar-bottom,.mobile-close{display:none!important}
+ .sidebar nav{width:min(760px,100%);height:100%;display:flex;align-items:center;justify-content:space-around;gap:2px;margin:0}
+ .nav-item{height:62px;min-width:0;flex:1;padding:7px 2px 5px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border-radius:8px;font-size:9px;white-space:nowrap}
+ .nav-item svg{width:19px;height:19px}
+ .nav-item.selected{box-shadow:inset 0 2px #f4c400;background:#252313}
+ .nav-count{display:none}
+ .main{margin-left:0;padding-bottom:90px}
+ .topbar{height:62px;padding:0 22px}
+ .menu-btn{display:none!important}
+ .content{width:min(900px,94%);margin:24px auto 45px}
+ .scrim{display:none}
+}
+@media(max-width:650px){
+ .sidebar{height:68px;padding-left:3px;padding-right:3px}
+ .nav-item{font-size:8px;gap:4px}
+ .nav-item svg{width:18px;height:18px}
+ .main{padding-bottom:80px}
+ .topbar{padding:0 14px;height:56px}
+ .cloud-status{display:none}
+ .content{width:92%;margin:22px auto 34px}
+ .welcome-row,.page-heading{align-items:flex-start;flex-direction:column;gap:13px}
+ .welcome-row .primary,.page-heading .primary{width:100%;justify-content:center}
+ .hero{min-height:230px;padding:23px 20px}
+ .hero-art{opacity:.42;right:-45px}
+ .hero h2{font-size:23px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat-card{min-height:105px;padding:13px}
+ .stat-card strong{top:14px;right:13px;font-size:22px}
+ .stat-icon{width:30px;height:30px;margin-bottom:8px}
+ .stat-card>span{font-size:9px}
+ .stat-card small{font-size:8px}
+ .editor-card{padding:17px}
+ .editor-actions{width:100%;flex-wrap:wrap}
+ .editor-actions button{flex:1}
+ .topic-detail-grid{grid-template-columns:1fr}
+ .presentation-stage{min-height:62vh}
+}
