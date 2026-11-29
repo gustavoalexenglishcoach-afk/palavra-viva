@@ -458,3 +458,75 @@ footer span{color:#f4c400}
 .presentation-title{font-size:clamp(28px,5vw,64px)!important;line-height:1.15!important;text-transform:uppercase;letter-spacing:.02em}
 .presentation-body{font-size:clamp(16px,2vw,25px)!important;line-height:1.55!important}
 @media(max-width:700px){.hero-featured{min-height:230px!important;padding:23px 20px!important}.hero-featured .hero-copy{max-width:82%}.hero-featured .hero-art{width:38%;opacity:.42;padding:12px}.hero-art-verse{font-size:12px}.dashboard-sermon-list,.message-grid{grid-template-columns:1fr!important}.message-grid .sermon-row{min-height:90px}}
+
+
+/* Modo de ministração — composição inspirada na tela do vídeo */
+.preaching-reference{position:fixed!important;inset:0!important;z-index:100!important;overflow-y:auto!important;background:#090b12!important;color:#f5f6f9!important;padding-bottom:120px!important}
+.preaching-reference .preaching-header{height:92px;min-height:92px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 5vw;background:#090b12f2;border-bottom:1px solid #252b38;backdrop-filter:blur(14px)}
+.preaching-reference .preaching-back{position:absolute;left:4vw;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:10px;background:#151b27;color:#d7dce5;display:grid;place-items:center}
+.preaching-clock-card,.preaching-countdown-card{min-width:145px;min-height:62px;padding:9px 16px;border:1px solid #303747;border-radius:11px;background:#151b27;display:flex;align-items:center;justify-content:center;gap:6px;position:relative}
+.preaching-clock-card,.preaching-countdown-card{flex-direction:column}
+.preaching-clock-card span,.preaching-countdown-card span{font-size:8px;letter-spacing:1.3px;color:#929caf;font-weight:800}
+.preaching-clock-card strong{font:800 24px Manrope;color:#f4f5f8;letter-spacing:1px}
+.preaching-countdown-card strong{font:800 24px Manrope;color:#6fe18b;letter-spacing:1px}
+.preaching-countdown-card button{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:25px;height:25px;border:0;border-radius:50%;background:#f4c400;color:#151821;display:grid;place-items:center}
+.preaching-reference.timer-warning .preaching-countdown-card strong{color:#f0c34a}
+.preaching-reference.timer-danger .preaching-countdown-card strong{color:#ff7474}
+.preaching-settings-wrap{position:absolute;right:4vw;top:50%;transform:translateY(-50%)}
+.preaching-settings-button{width:42px;height:42px;border:1px solid #303747;border-radius:10px;background:#151b27;color:#d9deea;display:grid;place-items:center}
+.preaching-settings-popover{position:absolute;right:0;top:52px;width:230px;padding:15px;border:1px solid #3a4354;border-radius:12px;background:#171e2b;box-shadow:0 18px 40px #0009;display:grid;gap:10px}
+.preaching-settings-popover label{font-size:11px;color:#c4cad5}
+.preaching-settings-popover input{width:100%;background:#0b1019;border:1px solid #384153;border-radius:7px;padding:9px;color:#fff}
+.preaching-settings-popover button{border:0;border-radius:7px;background:#f4c400;color:#171923;padding:9px;font-size:11px;font-weight:800}
+.preaching-reference-main{width:min(1120px,88%)!important;max-width:1120px!important;margin:0 auto!important;padding:23px 0 155px!important;min-height:calc(100vh - 92px)!important}
+.preaching-progress-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px}
+.preaching-progress-row>span{font-size:9px;letter-spacing:1.4px;font-weight:800;color:#9aa4b6}
+.preaching-progress-row button{max-width:55%;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #303747;border-radius:20px;background:#171d29;color:#d5dbe5;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preaching-progress-row button:disabled{opacity:.4}
+.preaching-reference .preaching-kicker{display:none}
+.preaching-sermon-title{margin:0 0 12px!important;color:#f4c400!important;font:900 clamp(27px,4vw,46px)/1.14 Manrope,sans-serif!important;letter-spacing:-.7px!important;text-transform:uppercase}
+.preaching-active-title{margin:0 0 16px!important;color:#f5f6f9!important;font:800 clamp(19px,2.5vw,29px)/1.25 Manrope,sans-serif!important;text-transform:uppercase}
+.preaching-reference-content{margin:0!important;padding:0!important;border:0!important;background:transparent!important;max-width:100%!important}
+.preaching-reference-content .preaching-body{font-size:clamp(15px,1.8vw,20px)!important;line-height:1.75!important;color:#f0f2f6!important;white-space:pre-wrap!important;max-width:980px}
+.preaching-highlight-quote{margin:20px 0;padding:10px 17px;border-left:4px solid #f4c400;color:#f3cf47;font:italic 600 17px/1.6 Georgia,serif;background:transparent}
+.preaching-detail-block{margin:15px 0;max-width:980px}
+.preaching-detail-block b{display:block;margin-bottom:6px;color:#f4c400;font-size:10px;letter-spacing:1.4px}
+.preaching-detail-block p{margin:0;color:#e0e4eb;font-size:clamp(14px,1.6vw,18px);line-height:1.7;white-space:pre-wrap}
+.preaching-inline-verse{margin-top:16px;display:inline-flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid #4a4121;border-radius:9px;background:#211f17;color:#f4d34a;font-size:12px}
+.preaching-inline-verse span{color:#aab2c2;font-size:10px}
+.preaching-reference-navigation{position:fixed;left:50%;bottom:105px;transform:translateX(-50%);width:min(1120px,88%);display:flex;justify-content:space-between;align-items:center;z-index:4;pointer-events:none}
+.preaching-reference-navigation button{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid #303747;border-radius:9px;background:#151b27;color:#e4e8ef;padding:10px 14px;font-size:11px}
+.preaching-reference-navigation button:disabled{opacity:.35}
+.preaching-reference-navigation .preaching-dots{display:flex;gap:7px}
+.preaching-reference-navigation .preaching-dots button{width:7px;height:7px;min-width:7px;padding:0;border:0;border-radius:50%;background:#465064}
+.preaching-reference-navigation .preaching-dots button.active{background:#f4c400;box-shadow:0 0 0 4px #f4c40022}
+.preaching-scripture-dock{position:fixed;z-index:6;left:50%;bottom:18px;transform:translateX(-50%);width:min(1120px,88%);min-height:74px;padding:12px 17px;display:flex;align-items:center;gap:13px;text-align:left;border:1px solid #554a28;border-radius:12px;background:#1b1d23;color:#f4f5f8;box-shadow:0 12px 35px #0008}
+.scripture-dock-icon{width:35px;height:35px;flex:0 0 35px;border-radius:9px;background:#342d18;color:#f4c400;display:grid;place-items:center}
+.preaching-scripture-dock>span:nth-child(2){flex:1;display:grid;gap:3px}
+.preaching-scripture-dock small{font-size:8px;letter-spacing:1.4px;color:#f4c400;font-weight:800}
+.preaching-scripture-dock strong{font-size:12px;color:#f5f6f8}
+.preaching-scripture-dock em{font-size:9px;color:#9ba5b6;font-style:normal}
+.preaching-scripture-dock>svg{color:#c4cad4}
+.preaching-timer-progress{position:fixed;z-index:8;left:0;right:0;bottom:0;height:3px;background:#222a38}
+.preaching-timer-progress span{display:block;height:100%;background:#f4c400;transition:width .3s linear}
+.preaching-reference .preaching-bible-backdrop{z-index:20}
+@media(max-width:650px){
+ .preaching-reference .preaching-header{height:82px;min-height:82px;padding:8px 12px;gap:7px}
+ .preaching-reference .preaching-back{left:10px;width:34px;height:34px}
+ .preaching-clock-card,.preaching-countdown-card{min-width:105px;min-height:55px;padding:7px 9px}
+ .preaching-clock-card span,.preaching-countdown-card span{font-size:7px;letter-spacing:.7px}
+ .preaching-clock-card strong,.preaching-countdown-card strong{font-size:20px}
+ .preaching-countdown-card button{right:5px;width:21px;height:21px}
+ .preaching-settings-wrap{right:10px}
+ .preaching-settings-button{width:34px;height:34px}
+ .preaching-reference-main{width:91%!important;padding:18px 0 160px!important}
+ .preaching-progress-row{align-items:flex-start;flex-direction:column;margin-bottom:15px}
+ .preaching-progress-row button{max-width:100%}
+ .preaching-sermon-title{font-size:27px!important}
+ .preaching-active-title{font-size:19px!important}
+ .preaching-reference-content .preaching-body{font-size:15px!important}
+ .preaching-reference-navigation{width:91%;bottom:104px}
+ .preaching-reference-navigation button{padding:8px 9px;font-size:10px}
+ .preaching-scripture-dock{width:91%;bottom:14px;min-height:68px;padding:10px}
+ .preaching-scripture-dock em{display:none}
+}
