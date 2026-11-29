@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Pause, Play, RotateCcw, Timer, X } from 'lucide-react';
+import BibleReader from './BibleReader';
 
 type TopicDetails = { observation:string; application:string; illustration:string; keyPhrase:string; bibleVerse:string };
 type PreachingSection = { title:string; body:string; details?:TopicDetails|null };
@@ -22,7 +23,6 @@ export default function PreachingMode({ title, theme, baseText, introduction, po
   ], [introduction, points, topicDetails, conclusion]);
   const [index, setIndex] = useState(0);
   const [minutes, setMinutes] = useState(40);
-  const [seconds, setSeconds] = useState(0);
   const [running, setRunning] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [showBible, setShowBible] = useState(false);
@@ -43,13 +43,17 @@ export default function PreachingMode({ title, theme, baseText, introduction, po
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (showBible) {
+        if (event.key === 'Escape') setShowBible(false);
+        return;
+      }
       if (event.key === 'ArrowRight') setIndex(value => Math.min(sections.length - 1, value + 1));
       if (event.key === 'ArrowLeft') setIndex(value => Math.max(0, value - 1));
       if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [sections.length, onClose]);
+  }, [sections.length, onClose, showBible]);
 
   const active = sections[index];
   return <div className={`preaching-mode timer-${warning}`}>
@@ -62,7 +66,7 @@ export default function PreachingMode({ title, theme, baseText, introduction, po
       <div className="preaching-kicker">{theme || 'MENSAGEM'}</div>
       <h1>{title || 'Mensagem sem título'}</h1>
       <div className="preaching-meta">
-        <button className="preaching-scripture" onClick={() => setShowBible(true)} disabled={!baseText.trim()}><BookOpen size={16}/>{baseText || 'Adicionar texto bíblico base'}</button>
+        <button className="preaching-scripture" onClick={() => setShowBible(true)}><BookOpen size={16}/>{baseText || 'Abrir Bíblia integrada'}</button>
         <span>{sections.length ? `Parte ${index + 1} de ${sections.length}` : 'Sem tópicos cadastrados'}</span>
       </div>
       <section className="preaching-content">
@@ -83,6 +87,6 @@ export default function PreachingMode({ title, theme, baseText, introduction, po
       <div className="timer-actions"><button onClick={() => setRunning(value => !value)}>{running ? <Pause size={17}/> : <Play size={17}/>} {running ? 'Pausar' : 'Iniciar'}</button><button onClick={() => { setRunning(false); setElapsed(0); }} aria-label="Reiniciar cronômetro"><RotateCcw size={17}/></button></div>
       <div className="timer-hint">O cronômetro muda de cor ao atingir 50% e 80% do tempo definido.</div>
     </aside>
-    {showBible && <div className="preaching-bible-backdrop" onClick={() => setShowBible(false)}><section className="preaching-bible" onClick={event => event.stopPropagation()}><button className="preaching-icon" onClick={() => setShowBible(false)}><X/></button><div className="preaching-kicker">TEXTO BÍBLICO BASE</div><h2>{baseText}</h2><p>Consulte a passagem na área Bíblia do Palavra Viva. O texto de referência da mensagem permanece disponível aqui durante a pregação.</p><button className="preaching-bible-close" onClick={() => setShowBible(false)}>Voltar à mensagem</button></section></div>}
+    {showBible && <div className="preaching-bible-backdrop" onClick={() => setShowBible(false)}><section className="preaching-bible preaching-bible-reader" onClick={event => event.stopPropagation()}><div className="preaching-bible-top"><div><div className="preaching-kicker">BÍBLIA INTEGRADA</div><h2>Consulte as Escrituras durante a pregação</h2></div><button className="preaching-icon" onClick={() => setShowBible(false)} aria-label="Fechar Bíblia"><X/></button></div><BibleReader/></section></div>}
   </div>;
 }
