@@ -38,3 +38,12 @@ create policy "Users manage their own preaching events"
 
 create index if not exists sermon_folders_user_idx on public.sermon_folders(user_id);
 create index if not exists preaching_events_user_start_idx on public.preaching_events(user_id, starts_at);
+
+-- Permite organizar cada mensagem em uma pasta. Ao excluir a pasta,
+-- a mensagem permanece salva e volta para "Sem pasta".
+alter table public.sermons
+  add column if not exists folder_id uuid
+  references public.sermon_folders(id) on delete set null;
+
+create index if not exists sermons_user_folder_idx
+  on public.sermons(user_id, folder_id);
