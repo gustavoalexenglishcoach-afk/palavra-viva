@@ -4,9 +4,9 @@ import BibleReader from './BibleReader';
 
 type TopicDetails = { observation:string; application:string; illustration:string; keyPhrase:string; bibleVerse:string };
 type PreachingSection = { title:string; body:string; details?:TopicDetails|null };
-type Props = { title:string; theme:string; baseText:string; introduction:string; points:string[]; topicDetails:TopicDetails[]; conclusion:string; onClose:()=>void };
+type Props = { duration?:number; title:string; theme:string; baseText:string; introduction:string; points:string[]; topicDetails:TopicDetails[]; conclusion:string; onClose:()=>void };
 
-export default function PreachingMode({ title, theme, baseText, introduction, points, topicDetails, conclusion, onClose }:Props) {
+export default function PreachingMode({ duration=40, title, theme, baseText, introduction, points, topicDetails, conclusion, onClose }:Props) {
   const sections = useMemo<PreachingSection[]>(()=>[
     ...(introduction.trim()?[{title:'Introdução',body:introduction}]:[]),
     ...points.map((body,index)=>({title:'Tópico '+(index+1),body,details:topicDetails[index]||null}))
@@ -14,7 +14,7 @@ export default function PreachingMode({ title, theme, baseText, introduction, po
     ...(conclusion.trim()?[{title:'Conclusão',body:conclusion}]:[])
   ],[introduction,points,topicDetails,conclusion]);
   const [index,setIndex]=useState(0);
-  const [minutes,setMinutes]=useState(40);
+  const [minutes,setMinutes]=useState(duration);
   const [running,setRunning]=useState(false);
   const [elapsed,setElapsed]=useState(0);
   const [showBible,setShowBible]=useState(false);
