@@ -72,7 +72,7 @@ const readDraft = (raw:string):SermonDraft => {
 export default function App(){
  const [session,setSession]=useState<Session|null>(null);
  const [loading,setLoading]=useState(true);
- const [authMode,setAuthMode]=useState<'login'|'signup'>('login');
+ const [authMode,setAuthMode]=useState<'login'|'signup'|'forgot'|'reset'>('login');
  const [email,setEmail]=useState('');
  const [password,setPassword]=useState('');
  const [authMessage,setAuthMessage]=useState('');
@@ -102,7 +102,10 @@ export default function App(){
 
  useEffect(()=>{
   supabase.auth.getSession().then(({data})=>{setSession(data.session);setLoading(false);});
-  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>{setSession(next);setLoading(false);});
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((event,next)=>{
+   setSession(next);setLoading(false);
+   if(event==='PASSWORD_RECOVERY')setAuthMode('reset');
+  });
   return ()=>subscription.unsubscribe();
  },[]);
 
@@ -229,6 +232,20 @@ export default function App(){
  const deleteSlide=(id:string)=>{setPresentationSlides(old=>old.filter(s=>s.id!==id));setCurrentSlide(i=>Math.max(0,Math.min(i,presentationSlides.length-2)));};
  const handleAuth=async(e:FormEvent)=>{
   e.preventDefault();setAuthBusy(true);setAuthMessage('');
+  if(authMode==='forgot'){
+   const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+   setAuthBusy(false);
+   setAuthMessage(error?error.message:'Se esse e-mail estiver cadastrado, enviaremos um link para redefinir sua senha. Confira também o spam.');
+   return;
+  }
+  if(authMode==='reset'){
+   const {error}=await supabase.auth.updateUser({password});
+   setAuthBusy(false);
+   if(error){setAuthMessage(error.message);return;}
+   setAuthMessage('Senha alterada com sucesso! Você já pode continuar na Palavra Viva.');
+   setAuthMode('login');setPassword('');
+   return;
+  }
   const result=authMode==='signup'
    ? await supabase.auth.signUp({email,password})
    : await supabase.auth.signInWithPassword({email,password});
@@ -242,7 +259,7 @@ export default function App(){
  const projectorCode=new URLSearchParams(window.location.search).get('telao');
  if(projectorCode)return <ProjectionRoom viewer initialCode={projectorCode}/>;
  if(loading)return <div style={{minHeight:'100vh',display:'grid',placeItems:'center',color:'#536579'}}>Carregando Palavra Viva...</div>;
- if(!session)return <div style={{minHeight:'100vh',display:'grid',placeItems:'center',padding:22,background:'#f6f7f9'}}><form onSubmit={handleAuth} style={{width:'min(420px,100%)',background:'#fff',padding:32,borderRadius:16,border:'1px solid #e7ebef',boxShadow:'0 12px 40px #1c344410'}}><div style={{display:'flex',alignItems:'center',gap:12,marginBottom:28}}><div style={{width:46,height:46,borderRadius:13,background:'#e7c989',color:'#142b46',display:'grid',placeItems:'center'}}><BookOpen size={24}/></div><div><strong style={{font:'800 21px Manrope',color:'#1b2a3b'}}>Palavra Viva</strong><div style={{fontSize:9,letterSpacing:1,color:'#8493a5'}}>PREPARE • ORGANIZE • PROCLAME</div></div></div><h1 style={{font:'800 25px Manrope',color:'#1b2a3b',margin:'0 0 8px'}}>{authMode==='login'?'Acesse seu espaço':'Crie sua conta'}</h1><p style={{fontSize:13,color:'#8793a0',margin:'0 0 24px'}}>Suas mensagens ficam salvas com segurança na sua conta.</p><label style={{display:'block',fontSize:12,fontWeight:700,color:'#526174',marginBottom:7}}>E-mail</label><input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="voce@exemplo.com" style={{width:'100%',padding:13,border:'1px solid #e1e7ec',borderRadius:8,marginBottom:16}}/><label style={{display:'block',fontSize:12,fontWeight:700,color:'#526174',marginBottom:7}}>Senha</label><input type="password" required minLength={6} autoComplete={authMode==='login'?'current-password':'new-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Mínimo de 6 caracteres" style={{width:'100%',padding:13,border:'1px solid #e1e7ec',borderRadius:8,marginBottom:18}}/><button type="submit" disabled={authBusy} style={{width:'100%',padding:13,border:0,borderRadius:8,background:'#173653',color:'#fff',fontWeight:700,cursor:'pointer'}}>{authBusy?'Aguarde...':authMode==='login'?'Entrar':'Criar conta'}</button>{authMessage&&<p style={{fontSize:12,lineHeight:1.5,color:'#9a7138',marginTop:15}}>{authMessage}</p>}<p style={{fontSize:12,color:'#778493',textAlign:'center',marginTop:22}}>{authMode==='login'?'Ainda não tem conta?':'Já tem uma conta?'} <button type="button" onClick={()=>{setAuthMode(authMode==='login'?'signup':'login');setAuthMessage('');}} style={{border:0,background:'none',color:'#315d7d',fontWeight:700,cursor:'pointer'}}>{authMode==='login'?'Criar conta':'Fazer login'}</button></p></form></div>;
+ if(!session||authMode==='reset')return <div style={{minHeight:'100vh',display:'grid',placeItems:'center',padding:22,background:'#f6f7f9'}}><form onSubmit={handleAuth} style={{width:'min(420px,100%)',background:'#fff',padding:32,borderRadius:16,border:'1px solid #e7ebef',boxShadow:'0 12px 40px #1c344410'}}><div style={{display:'flex',alignItems:'center',gap:12,marginBottom:28}}><div style={{width:46,height:46,borderRadius:13,background:'#e7c989',color:'#142b46',display:'grid',placeItems:'center'}}><BookOpen size={24}/></div><div><strong style={{font:'800 21px Manrope',color:'#1b2a3b'}}>Palavra Viva</strong><div style={{fontSize:9,letterSpacing:1,color:'#8493a5'}}>PREPARE • ORGANIZE • PROCLAME</div></div></div><h1 style={{font:'800 25px Manrope',color:'#1b2a3b',margin:'0 0 8px'}}>{authMode==='login'?'Acesse seu espaço':authMode==='signup'?'Crie sua conta':authMode==='forgot'?'Recuperar senha':'Criar nova senha'}</h1><p style={{fontSize:13,color:'#8793a0',margin:'0 0 24px'}}>{authMode==='forgot'?'Informe seu e-mail para receber o link de recuperação.':authMode==='reset'?'Escolha uma nova senha para sua conta.':'Suas mensagens ficam salvas com segurança na sua conta.'}</p><label style={{display:'block',fontSize:12,fontWeight:700,color:'#526174',marginBottom:7}}>E-mail</label><input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="voce@exemplo.com" style={{width:'100%',padding:13,border:'1px solid #e1e7ec',borderRadius:8,marginBottom:16}} disabled={authMode==='reset'}/>{authMode!=='forgot'&&authMode!=='reset'&&<><label style={{display:'block',fontSize:12,fontWeight:700,color:'#526174',marginBottom:7}}>Senha</label><input type="password" required minLength={6} autoComplete={authMode==='login'?'current-password':'new-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Mínimo de 6 caracteres" style={{width:'100%',padding:13,border:'1px solid #e1e7ec',borderRadius:8,marginBottom:authMode==='login'?8:18}}/>{authMode==='login'&&<div style={{textAlign:'right',marginBottom:14}}><button type="button" onClick={()=>{setAuthMode('forgot');setAuthMessage('');}} style={{border:0,background:'none',color:'#315d7d',fontSize:12,fontWeight:700,cursor:'pointer'}}>Esqueci minha senha</button></div>}</>}{authMode==='reset'&&<><label style={{display:'block',fontSize:12,fontWeight:700,color:'#526174',marginBottom:7}}>Nova senha</label><input type="password" required minLength={6} autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Mínimo de 6 caracteres" style={{width:'100%',padding:13,border:'1px solid #e1e7ec',borderRadius:8,marginBottom:18}}/></>}<button type="submit" disabled={authBusy} style={{width:'100%',padding:13,border:0,borderRadius:8,background:'#173653',color:'#fff',fontWeight:700,cursor:'pointer'}}>{authBusy?'Aguarde...':authMode==='login'?'Entrar':authMode==='signup'?'Criar conta':authMode==='forgot'?'Enviar link de recuperação':'Salvar nova senha'}</button>{authMessage&&<p style={{fontSize:12,lineHeight:1.5,color:'#9a7138',marginTop:15}}>{authMessage}</p>}<p style={{fontSize:12,color:'#778493',textAlign:'center',marginTop:22}}><button type="button" onClick={()=>{setAuthMode('login');setAuthMessage('');setPassword('');}} style={{border:0,background:'none',color:'#315d7d',fontWeight:700,cursor:'pointer'}}>Voltar para entrar</button>{authMode==='login'&&<> · Ainda não tem conta? <button type="button" onClick={()=>{setAuthMode('signup');setAuthMessage('');}} style={{border:0,background:'none',color:'#315d7d',fontWeight:700,cursor:'pointer'}}>Criar conta</button></>}</p></form></div>;
 
  if(preachingMode && active) return <PreachingMode title={active.title} theme={active.theme} baseText={draft.baseText} introduction={draft.introduction} points={draft.points} topicDetails={draft.topicDetails} conclusion={draft.conclusion} onClose={()=>setPreachingMode(false)}/>;
 
