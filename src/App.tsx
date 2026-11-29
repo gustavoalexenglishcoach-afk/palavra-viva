@@ -5,6 +5,7 @@ import { supabase } from './lib/supabase';
 import BibleReader from './components/BibleReader';
 import PreachingMode from './components/PreachingMode';
 import Agenda from './components/Agenda';
+import Folders from './components/Folders';
 
 type Sermon = { id:string; user_id:string; title:string; theme:string; date:string; status:string; content:string; created_at:string };
 type PresentationSlide = { id:string; title:string; body:string; background?:string; visualStyle?:string };
@@ -298,6 +299,6 @@ export default function App(){
    </div>
    <div className="section-title"><div><h2>Minhas apresentações</h2><p>Seus slides salvos na nuvem.</p></div></div>
    <div className="sermon-list full-list">{presentations.map(p=><div className="sermon-row" key={p.id} role="button" tabIndex={0} onClick={()=>void editPresentation(p)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();void editPresentation(p);}}}><div className="sermon-symbol"><Presentation/></div><div className="sermon-info"><b>{p.title}</b><span>{p.slides?.length||0} slides • {new Date(p.created_at).toLocaleDateString('pt-BR')}</span></div><span className="pill done">Salva</span><button type="button" title="Excluir apresentação" aria-label={`Excluir apresentação ${p.title}`} onClick={e=>{e.stopPropagation();void deleteSavedPresentation(p.id);}} style={{border:0,background:'transparent',color:'#a45b5b',padding:8,cursor:'pointer',display:'grid',placeItems:'center'}}><Trash2 size={17}/></button><ChevronRight className="row-arrow" size={18}/></div>)}{!presentations.length&&<div className="empty">Suas apresentações salvas aparecerão aqui.</div>}</div>
-  </section>:<section className="content"><div className="page-heading"><div><span className="eyebrow">PALAVRA VIVA</span><h1>{page}</h1><p>Organize suas mensagens por pastas e temas.</p></div></div><div className="coming-card"><div className="coming-icon"><FolderOpen/></div><h2>Tudo organizado no seu ritmo</h2><p>Estamos preparando esta área para uma próxima etapa do Palavra Viva.</p><span className="pill draft">Em desenvolvimento</span></div></section>}
+  </section>:page==='Pastas'?<Folders/>:<section className="content"><div className="page-heading"><div><span className="eyebrow">PALAVRA VIVA</span><h1>{page}</h1></div></div><div className="coming-card"><div className="coming-icon"><FolderOpen/></div><h2>Área em preparação</h2></div></section>}
   <footer>Palavra Viva <span>•</span> Seu espaço de preparação e estudo bíblico.</footer></main></div>;
 }
