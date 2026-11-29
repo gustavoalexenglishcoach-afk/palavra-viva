@@ -233,7 +233,7 @@ export default function App(){
  const handleAuth=async(e:FormEvent)=>{
   e.preventDefault();setAuthBusy(true);setAuthMessage('');
   if(authMode==='forgot'){
-   const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+   const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:'https://palavra-viva-git-ideapp-rebuild-gustavoalexenglishcoach-afk.vercel.app'});
    setAuthBusy(false);
    setAuthMessage(error?error.message:'Se esse e-mail estiver cadastrado, enviaremos um link para redefinir sua senha. Confira também o spam.');
    return;
