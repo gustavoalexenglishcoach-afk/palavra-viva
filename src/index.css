@@ -423,3 +423,38 @@ footer span{color:#f4c400}
  .topic-detail-grid{grid-template-columns:1fr}
  .presentation-stage{min-height:62vh}
 }
+
+/* Reconstrução baseada nas telas do vídeo IDE APP */
+.hero-featured{min-height:250px!important;position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(90deg,rgba(5,8,15,.94) 0%,rgba(7,10,18,.78) 42%,rgba(7,10,18,.16) 100%),url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=85")!important;background-size:cover!important;background-position:center 48%!important;border:1px solid #3b3522!important;border-radius:15px!important}
+.hero-featured:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080b13aa,transparent 65%)}
+.hero-featured .hero-copy{max-width:58%;z-index:2}
+.hero-featured .hero-tag{display:inline-flex;align-items:center;gap:8px;color:#f5d43b;font-size:9px;letter-spacing:2px}
+.hero-featured .hero-tag:before{content:"";width:6px;height:6px;border-radius:50%;background:#f4c400;box-shadow:0 0 12px #f4c400}
+.hero-featured h2{font-size:clamp(23px,2.7vw,34px)!important;line-height:1.18!important;max-width:520px;margin:16px 0 10px!important}
+.hero-featured p{max-width:430px;line-height:1.7;color:#c5cad4!important}
+.hero-featured .hero-button{background:#f4c400!important;color:#151821!important;border:0!important;font-weight:800!important}
+.hero-featured .hero-art{width:35%;height:100%;position:absolute;right:0;top:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;padding:25px 28px;opacity:1}
+.hero-art-kicker{font-size:8px;letter-spacing:3px;color:#f5d43b;font-weight:800}
+.hero-art-verse{font:800 clamp(13px,1.6vw,20px)/1.65 Manrope,sans-serif;letter-spacing:2px;color:#fff;text-align:right;text-shadow:0 2px 20px #000}
+.hero-art-verse b{color:#f4c400}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:11px!important}
+.stat-card{min-height:108px!important;padding:14px 15px!important;border-radius:11px!important;background:linear-gradient(145deg,#151c29,#101621)!important;border-color:#2a3344!important;box-shadow:0 8px 20px #0003!important}
+.stat-card strong{font-size:23px!important;color:#f4c400!important;top:17px!important;right:15px!important}
+.stat-card>span{font-size:10px!important;color:#c0c6d2!important}
+.stat-card small{font-size:9px!important;color:#808b9e!important}
+.stat-icon{width:31px!important;height:31px!important;border-radius:9px!important;margin-bottom:9px!important}
+.stat-icon.blue,.stat-icon.green{background:#202b34!important;color:#7bd7a3!important}
+.stat-icon.gold{background:#332d19!important;color:#f4c400!important}
+.dashboard-sermon-list,.message-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.dashboard-sermon-list .sermon-row,.message-grid .sermon-row{min-width:0;min-height:96px;border:1px solid #2b3445!important;border-radius:11px!important;background:#121925!important;padding:14px!important;gap:11px!important}
+.dashboard-sermon-list .sermon-row:hover,.message-grid .sermon-row:hover{background:#1a2231!important;border-color:#4b5360!important}
+.dashboard-sermon-list .sermon-info,.message-grid .sermon-info{min-width:0;flex:1}
+.dashboard-sermon-list .sermon-info b,.message-grid .sermon-info b{font-size:11px!important;line-height:1.4}
+.dashboard-sermon-list .sermon-info span,.message-grid .sermon-info span{font-size:9px!important}
+.message-grid{margin-top:16px}
+.message-grid .sermon-row{cursor:pointer}
+.message-grid .sermon-row .row-arrow{display:none}
+.presentation-stage{border:1px solid #353d4d;border-radius:13px;overflow:hidden}
+.presentation-title{font-size:clamp(28px,5vw,64px)!important;line-height:1.15!important;text-transform:uppercase;letter-spacing:.02em}
+.presentation-body{font-size:clamp(16px,2vw,25px)!important;line-height:1.55!important}
+@media(max-width:700px){.hero-featured{min-height:230px!important;padding:23px 20px!important}.hero-featured .hero-copy{max-width:82%}.hero-featured .hero-art{width:38%;opacity:.42;padding:12px}.hero-art-verse{font-size:12px}.dashboard-sermon-list,.message-grid{grid-template-columns:1fr!important}.message-grid .sermon-row{min-height:90px}}
