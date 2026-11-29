@@ -530,3 +530,89 @@ footer span{color:#f4c400}
  .preaching-scripture-dock{width:91%;bottom:14px;min-height:68px;padding:10px}
  .preaching-scripture-dock em{display:none}
 }
+
+
+/* Editor de mensagem — layout tablet do IDE APP */
+.reference-editor-card{background:#0d1018!important;border:1px solid #282d39!important;border-radius:15px!important;padding:clamp(18px,3vw,30px)!important;color:#f1f3f7!important;box-shadow:0 15px 45px #0003}
+.reference-editor-card .editor-section-heading b{color:#f5c52f!important;font-size:15px}
+.reference-editor-card .editor-section-heading span{color:#929bad!important}
+.reference-editor-card label{color:#c3cad5!important;font-size:11px!important;margin-top:9px!important}
+.reference-editor-card input,.reference-editor-card textarea,.reference-editor-card select{background:#1a1e29!important;border:1px solid #353b49!important;color:#f0f2f6!important;border-radius:9px!important}
+.reference-editor-card input::placeholder,.reference-editor-card textarea::placeholder{color:#737d8d!important}
+.reference-editor-card input:focus,.reference-editor-card textarea:focus,.reference-editor-card select:focus{border-color:#b38c35!important;box-shadow:0 0 0 2px #d4a72b1c}
+.reference-editor-card .title-input{font-size:14px!important}
+.reference-editor-card .editor-divider{background:#2b303c!important;margin:17px 0}
+.reference-editor-card .editor-foot{color:#929bad!important;border-top:1px solid #2b303c;padding-top:14px}
+.reference-editor-card .structured-textarea{min-height:95px}
+.reference-editor-card .structured-textarea.compact{min-height:62px}
+.reference-editor-card .outline-number{background:#f3c52d!important;color:#1b1c21!important;font-weight:900}
+.reference-editor-card .topic-card{display:block!important;background:#181d28!important;border:1px solid #8a6c2b!important;border-radius:10px!important;padding:0!important;overflow:hidden}
+.reference-editor-card .topic-card-heading{display:flex;align-items:center;gap:10px;padding:10px 13px;cursor:pointer;background:linear-gradient(90deg,#302619,#211e1a)}
+.reference-editor-card .topic-card-heading b{font-size:12px;color:#f4f4f6;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reference-editor-card .topic-card .outline-number{width:24px;height:24px;flex:0 0 24px;border-radius:6px}
+.reference-editor-card .topic-toggle{font-size:18px;color:#f1c43c}
+.reference-editor-card .topic-card>.topic-card-heading .remove-point{margin:0;width:27px;height:27px;background:#3a2928;color:#df9690}
+.reference-editor-card .topic-card>label,.reference-editor-card .topic-card>.structured-textarea,.reference-editor-card .topic-card>.topic-detail-grid{margin-left:14px!important;margin-right:14px!important;width:calc(100% - 28px)!important}
+.reference-editor-card .topic-card>label:first-of-type{display:block;margin-top:15px!important}
+.reference-editor-card .topic-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:15px}
+.reference-editor-card .topic-detail-grid>div{min-width:0}
+.reference-editor-card .topic-verse-field{grid-column:1/-1}
+.reference-editor-card .topic-verse-field input{width:100%;padding:11px}
+.reference-editor-card .add-point{border:1px dashed #65532c;background:#252219;color:#f2c53e;border-radius:8px}
+.reference-editor-card .add-point:hover{background:#30291a}
+.reference-editor-card .remove-point{background:#342525;color:#e6a19a}
+.duration-picker{margin-top:19px;display:grid;gap:10px}
+.duration-picker>span,.linked-event-row>span{font-size:10px;color:#aeb7c5;font-weight:700;letter-spacing:.4px}
+.duration-picker>div{display:flex;gap:8px;flex-wrap:wrap}
+.duration-picker button{min-width:60px;padding:10px 13px;border:1px solid #343b49;border-radius:9px;background:#1a1e29;color:#cbd1da;font-size:11px;font-weight:700}
+.duration-picker button.selected{background:#f4c52d;color:#1b1b1b;border-color:#f4c52d;box-shadow:0 4px 15px #f4c52d22}
+.linked-event-row{display:grid;gap:8px;margin-top:18px}
+.linked-event-row button{justify-self:start;padding:0;border:0;background:transparent;color:#f3c43b;font-size:11px;font-weight:700}
+.editor-actions .preaching-launch{background:#f3c52d;color:#1a1b1f;border-color:#f3c52d}
+.editor-actions .editor-save{background:#f3c52d;color:#191a1e;box-shadow:none}
+.editor-actions .editor-save:hover{background:#ffda54}
+.editor-page>.page-heading h1{color:#f2f4f8}
+.editor-page>.page-heading p{color:#9ba5b4}
+.editor-page>.back-link{color:#e5bd3c}
+.editor-page:has(.reference-editor-card){max-width:1000px}
+.editor-page:has(.reference-editor-card) .page-heading{align-items:center}
+.editor-page:has(.reference-editor-card) .eyebrow{color:#d5ac35}
+.editor-page:has(.reference-editor-card) .editor-actions{flex-wrap:wrap}
+.editor-page:has(.reference-editor-card) .reference-editor-card{margin:0 auto}
+.editor-page:has(.reference-editor-card) .editor-section-heading{margin-top:5px}
+.editor-page:has(.reference-editor-card) .topic-card-heading .remove-point{flex:0 0 27px}
+
+/* Editor de apresentações — painel escuro e preview de telão */
+.presentation-editor-card{background:#0d111a!important;border:1px solid #2c3443!important;color:#eef1f6!important}
+.presentation-editor-card label{color:#c5cbd5!important}
+.presentation-editor-card input,.presentation-editor-card textarea,.presentation-editor-card select{background:#1a202c!important;border-color:#364052!important;color:#f1f3f7!important}
+.presentation-editor-card .editor-foot{color:#9ca6b6}
+.slide-edit-card{background:#151c28!important;border:1px solid #343d4d!important;border-radius:12px!important}
+.slide-edit-card .slide-edit-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.slide-mini-preview{width:88px;height:51px;flex:0 0 88px;border-radius:7px;background-size:cover;background-position:center;display:grid;place-items:center;padding:5px;color:white;text-align:center;font-size:7px;font-weight:900;text-shadow:0 1px 5px #000}
+.presentation-stage{position:relative;min-height:min(66vh,680px)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8vh 9vw!important;background-size:cover!important;background-position:center!important;border:1px solid #3a4352!important;border-radius:14px!important;overflow:hidden}
+.presentation-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06101a55,#06101a55 45%,#06101a9c);pointer-events:none}
+.presentation-brand{position:absolute!important;top:24px;left:0;right:0;text-align:center;color:#f4d15c!important;font-size:9px!important;letter-spacing:2px!important;z-index:1}
+.presentation-copy{position:relative;z-index:1;width:min(100%,1050px);margin:auto;animation:slideReveal .45s ease both}
+.presentation-title{font:900 clamp(28px,5vw,64px)/1.1 Manrope,sans-serif!important;letter-spacing:.01em!important;color:#fff!important;text-align:center!important;text-shadow:0 3px 18px #000b;margin-bottom:23px}
+.presentation-body{font:500 clamp(16px,2.1vw,25px)/1.55 'DM Sans',sans-serif!important;color:#fff!important;text-align:center!important;text-shadow:0 2px 12px #000b;white-space:pre-wrap;max-width:920px;margin:0 auto}
+.presentation-controls{position:absolute!important;z-index:2;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;background:#080d16bb!important;border-top:1px solid #ffffff22;backdrop-filter:blur(10px)}
+.presentation-controls>span{font-size:10px;color:#e0e5ee}
+.presentation-control{border:1px solid #ffffff3b!important;background:#171e2a!important;color:#f1f3f7!important;border-radius:8px!important;padding:9px 12px!important;font-size:10px!important}
+.presentation-control:disabled{opacity:.35}
+.presentation-control-actions{display:flex;gap:7px}
+.style-minimal .presentation-title,.style-minimal .presentation-body{color:#fff}
+.style-warm .presentation-title{color:#ffdc71!important}
+@keyframes slideReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+ .reference-editor-card .topic-detail-grid{grid-template-columns:1fr}
+ .editor-page:has(.reference-editor-card) .page-heading{align-items:flex-start}
+ .editor-page:has(.reference-editor-card) .editor-actions{width:100%}
+ .editor-page:has(.reference-editor-card) .editor-actions button{flex:1;justify-content:center}
+ .duration-picker>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .duration-picker button{min-width:0;padding:9px 4px}
+ .presentation-stage{min-height:68vh!important;padding:70px 6vw!important}
+ .presentation-controls{flex-wrap:wrap}
+ .presentation-controls>span{order:3;width:100%;text-align:center}
+ .presentation-control-actions{width:100%;justify-content:space-between}
+}
