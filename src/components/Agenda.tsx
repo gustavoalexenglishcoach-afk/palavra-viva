@@ -6,12 +6,6 @@ type Sermon = { id: string; title: string };
 type EventRow = { id: string; title: string; starts_at: string; location: string; sermon_id: string | null; reminder_minutes: number; notes: string };
 type Props = { sermons: Sermon[] };
 
-const localDateTime = (value: string) => {
-  const date = new Date(value);
-  const pad = (number: number) => String(number).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-};
-
 export default function Agenda({ sermons }: Props) {
   const [events, setEvents] = useState<EventRow[]>([]);
   const [title, setTitle] = useState('');
