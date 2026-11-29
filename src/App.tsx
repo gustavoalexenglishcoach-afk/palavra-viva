@@ -70,6 +70,7 @@ const readDraft = (raw:string):SermonDraft => {
 };
 
 export default function App(){
+ const isDemo=new URLSearchParams(window.location.search).get('demo')==='1';
  const [session,setSession]=useState<Session|null>(null);
  const [loading,setLoading]=useState(true);
  const [authMode,setAuthMode]=useState<'login'|'signup'|'forgot'|'reset'>('login');
@@ -78,7 +79,7 @@ export default function App(){
  const [authMessage,setAuthMessage]=useState('');
  const [authBusy,setAuthBusy]=useState(false);
  const [page,setPage]=useState('Início');
- const [sermons,setSermons]=useState<Sermon[]>([]);
+ const [sermons,setSermons]=useState<Sermon[]>(()=>isDemo?[{id:'demo-sermon-1',user_id:'demo',title:'A fé que permanece',theme:'Fé e confiança',date:'29 nov. 2026',status:'Rascunho',content:JSON.stringify({format:'palavra-viva-v1',sermonType:'Expositiva',baseText:'Hebreus 11:1',objective:'Mostrar que a fé permanece mesmo quando não vemos o resultado.',introduction:'A fé nos mantém firmes nas promessas de Deus.',points:['A fé nasce na Palavra','A fé fortalece nossa caminhada','A fé nos ensina a perseverar'],topicDetails:[],conclusion:'Continue confiando: Deus permanece fiel.',references:'',notes:''})}]:[]);
  const [active,setActive]=useState<Sermon|null>(null);
  const [query,setQuery]=useState('');
  const [mobile,setMobile]=useState(false);
@@ -88,7 +89,7 @@ export default function App(){
  const [saving,setSaving]=useState(false);
  const [viewMode,setViewMode]=useState(false);
  const [notice,setNotice]=useState('');
- const [presentations,setPresentations]=useState<SavedPresentation[]>([]);
+ const [presentations,setPresentations]=useState<SavedPresentation[]>(()=>isDemo?[{id:'demo-presentation-1',user_id:'demo',sermon_id:'demo-sermon-1',title:'A fé que permanece',slides:[{id:'demo-slide-1',title:'A fé que permanece',body:'Ora, a fé é a certeza daquilo que esperamos. Hebreus 11:1',visualStyle:'cinematic'},{id:'demo-slide-2',title:'A fé nasce na Palavra',body:'A Palavra de Deus fortalece nossa confiança.',visualStyle:'cinematic'},{id:'demo-slide-3',title:'Permaneça firme',body:'Deus continua fiel em todo tempo.',visualStyle:'cinematic'}],created_at:'2026-11-29T12:00:00.000Z'}]:[]);
  const [activePresentation,setActivePresentation]=useState<SavedPresentation|null>(null);
  const [presentationSlides,setPresentationSlides]=useState<PresentationSlide[]>([]);
  const [presentationTitle,setPresentationTitle]=useState('');
@@ -110,6 +111,7 @@ export default function App(){
  },[]);
 
  useEffect(()=>{
+  if(isDemo)return;
   if(!session){setSermons([]);setPresentations([]);return;}
   let alive=true;
   supabase.from('sermons').select('*').order('created_at',{ascending:false}).then(({data,error})=>{
@@ -121,7 +123,7 @@ export default function App(){
  },[session]);
 
  useEffect(()=>{
-  if(!session)return;
+  if(isDemo||!session)return;
   let alive=true;
   supabase.from('presentations').select('*').order('created_at',{ascending:false}).then(({data,error})=>{
    if(!alive)return;
@@ -135,6 +137,7 @@ export default function App(){
  const create=()=>{setActive(null);setTitle('');setTheme('');setDraft(emptyDraft());setViewMode(false);setNotice('');setPage('Editor');};
  const edit=(s:Sermon)=>{setActive(s);setTitle(s.title);setTheme(s.theme);setDraft(readDraft(s.content));setViewMode(false);setNotice('');setPage('Editor');};
  const save=async()=>{
+  if(isDemo){setNotice('Modo demonstração: alterações não são salvas. Entre na sua conta para guardar seu conteúdo.');return;}
   if(!title.trim()||!session?.user)return;
   const validationError=validateSermon(title,theme,draft);
   if(validationError){setNotice(validationError);return;}
@@ -150,6 +153,7 @@ export default function App(){
   setPage('Mensagens');setActive(null);setNotice('Mensagem salva na nuvem.');
  };
  const deleteSermon=async(id:string)=>{
+  if(isDemo){setNotice('Modo demonstração: exclusões estão desativadas.');return;}
   if(!session?.user||!window.confirm('Tem certeza que deseja excluir esta mensagem? Esta ação não poderá ser desfeita.'))return;
   const {error}=await supabase.from('sermons').delete().eq('id',id).eq('user_id',session.user.id);
   if(error){setNotice('Não foi possível excluir a mensagem. Tente novamente.');return;}
@@ -157,6 +161,7 @@ export default function App(){
   setNotice('Mensagem excluída.');
  };
  const deleteSavedPresentation=async(id:string)=>{
+  if(isDemo){setNotice('Modo demonstração: exclusões estão desativadas.');return;}
   if(!session?.user||!window.confirm('Tem certeza que deseja excluir esta apresentação? A mensagem original será mantida.'))return;
   const {error}=await supabase.from('presentations').delete().eq('id',id).eq('user_id',session.user.id);
   if(error){setNotice('Não foi possível excluir a apresentação. Tente novamente.');return;}
@@ -202,6 +207,7 @@ export default function App(){
   setCurrentSlide(0);setPresentationMode(false);setNotice('');setPage('EditorApresentacao');
  };
  const editPresentation=async(p:SavedPresentation)=>{
+  if(isDemo){const slides=normalizeSlides(p.slides);setActivePresentation({...p,slides});setPresentationTitle(p.title);setPresentationSermonId(p.sermon_id);setPresentationSlides(slides);setVisualStyle(slides[0]?.visualStyle||'cinematic');setCurrentSlide(0);setPresentationMode(false);setNotice('');setPage('EditorApresentacao');return;}
   setNotice('Carregando os slides salvos...');
   const result=await supabase.from('presentations').select('*').eq('id',p.id).single();
   if(result.error){
@@ -215,6 +221,7 @@ export default function App(){
   setPage('EditorApresentacao');
  };
  const savePresentation=async()=>{
+  if(isDemo){setNotice('Modo demonstração: alterações não são salvas. Entre na sua conta para guardar sua apresentação.');return;}
   if(!session?.user||!presentationTitle.trim()||!presentationSlides.length)return;
   setPresentationBusy(true);setNotice('');
   const fields={title:presentationTitle.trim(),sermon_id:presentationSermonId,slides:presentationSlides,user_id:session.user.id};
@@ -259,17 +266,17 @@ export default function App(){
  const projectorCode=new URLSearchParams(window.location.search).get('telao');
  if(projectorCode)return <ProjectionRoom viewer initialCode={projectorCode}/>;
  if(loading)return <div style={{minHeight:'100vh',display:'grid',placeItems:'center',color:'#536579'}}>Carregando Palavra Viva...</div>;
- if(!session||authMode==='reset')return <div style={{minHeight:'100vh',display:'grid',placeItems:'center',padding:22,background:'#f6f7f9'}}><form onSubmit={handleAuth} style={{width:'min(420px,100%)',background:'#fff',padding:32,borderRadius:16,border:'1px solid #e7ebef',boxShadow:'0 12px 40px #1c344410'}}><div style={{display:'flex',alignItems:'center',gap:12,marginBottom:28}}><div style={{width:46,height:46,borderRadius:13,background:'#e7c989',color:'#142b46',display:'grid',placeItems:'center'}}><BookOpen size={24}/></div><div><strong style={{font:'800 21px Manrope',color:'#1b2a3b'}}>Palavra Viva</strong><div style={{fontSize:9,letterSpacing:1,color:'#8493a5'}}>PREPARE • ORGANIZE • PROCLAME</div></div></div><h1 style={{font:'800 25px Manrope',color:'#1b2a3b',margin:'0 0 8px'}}>{authMode==='login'?'Acesse seu espaço':authMode==='signup'?'Crie sua conta':authMode==='forgot'?'Recuperar senha':'Criar nova senha'}</h1><p style={{fontSize:13,color:'#8793a0',margin:'0 0 24px'}}>{authMode==='forgot'?'Informe seu e-mail para receber o link de recuperação.':authMode==='reset'?'Escolha uma nova senha para sua conta.':'Suas mensagens ficam salvas com segurança na sua conta.'}</p><label style={{display:'block',fontSize:12,fontWeight:700,color:'#526174',marginBottom:7}}>E-mail</label><input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="voce@exemplo.com" style={{width:'100%',padding:13,border:'1px solid #e1e7ec',borderRadius:8,marginBottom:16}} disabled={authMode==='reset'}/>{authMode!=='forgot'&&authMode!=='reset'&&<><label style={{display:'block',fontSize:12,fontWeight:700,color:'#526174',marginBottom:7}}>Senha</label><input type="password" required minLength={6} autoComplete={authMode==='login'?'current-password':'new-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Mínimo de 6 caracteres" style={{width:'100%',padding:13,border:'1px solid #e1e7ec',borderRadius:8,marginBottom:authMode==='login'?8:18}}/>{authMode==='login'&&<div style={{textAlign:'right',marginBottom:14}}><button type="button" onClick={()=>{setAuthMode('forgot');setAuthMessage('');}} style={{border:0,background:'none',color:'#315d7d',fontSize:12,fontWeight:700,cursor:'pointer'}}>Esqueci minha senha</button></div>}</>}{authMode==='reset'&&<><label style={{display:'block',fontSize:12,fontWeight:700,color:'#526174',marginBottom:7}}>Nova senha</label><input type="password" required minLength={6} autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Mínimo de 6 caracteres" style={{width:'100%',padding:13,border:'1px solid #e1e7ec',borderRadius:8,marginBottom:18}}/></>}<button type="submit" disabled={authBusy} style={{width:'100%',padding:13,border:0,borderRadius:8,background:'#173653',color:'#fff',fontWeight:700,cursor:'pointer'}}>{authBusy?'Aguarde...':authMode==='login'?'Entrar':authMode==='signup'?'Criar conta':authMode==='forgot'?'Enviar link de recuperação':'Salvar nova senha'}</button>{authMessage&&<p style={{fontSize:12,lineHeight:1.5,color:'#9a7138',marginTop:15}}>{authMessage}</p>}<p style={{fontSize:12,color:'#778493',textAlign:'center',marginTop:22}}><button type="button" onClick={()=>{setAuthMode('login');setAuthMessage('');setPassword('');}} style={{border:0,background:'none',color:'#315d7d',fontWeight:700,cursor:'pointer'}}>Voltar para entrar</button>{authMode==='login'&&<> · Ainda não tem conta? <button type="button" onClick={()=>{setAuthMode('signup');setAuthMessage('');}} style={{border:0,background:'none',color:'#315d7d',fontWeight:700,cursor:'pointer'}}>Criar conta</button></>}</p></form></div>;
+ if((!session&&!isDemo)||authMode==='reset')return <div style={{minHeight:'100vh',display:'grid',placeItems:'center',padding:22,background:'#f6f7f9'}}><form onSubmit={handleAuth} style={{width:'min(420px,100%)',background:'#fff',padding:32,borderRadius:16,border:'1px solid #e7ebef',boxShadow:'0 12px 40px #1c344410'}}><div style={{display:'flex',alignItems:'center',gap:12,marginBottom:28}}><div style={{width:46,height:46,borderRadius:13,background:'#e7c989',color:'#142b46',display:'grid',placeItems:'center'}}><BookOpen size={24}/></div><div><strong style={{font:'800 21px Manrope',color:'#1b2a3b'}}>Palavra Viva</strong><div style={{fontSize:9,letterSpacing:1,color:'#8493a5'}}>PREPARE • ORGANIZE • PROCLAME</div></div></div><h1 style={{font:'800 25px Manrope',color:'#1b2a3b',margin:'0 0 8px'}}>{authMode==='login'?'Acesse seu espaço':authMode==='signup'?'Crie sua conta':authMode==='forgot'?'Recuperar senha':'Criar nova senha'}</h1><p style={{fontSize:13,color:'#8793a0',margin:'0 0 24px'}}>{authMode==='forgot'?'Informe seu e-mail para receber o link de recuperação.':authMode==='reset'?'Escolha uma nova senha para sua conta.':'Suas mensagens ficam salvas com segurança na sua conta.'}</p><label style={{display:'block',fontSize:12,fontWeight:700,color:'#526174',marginBottom:7}}>E-mail</label><input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="voce@exemplo.com" style={{width:'100%',padding:13,border:'1px solid #e1e7ec',borderRadius:8,marginBottom:16}} disabled={authMode==='reset'}/>{authMode!=='forgot'&&authMode!=='reset'&&<><label style={{display:'block',fontSize:12,fontWeight:700,color:'#526174',marginBottom:7}}>Senha</label><input type="password" required minLength={6} autoComplete={authMode==='login'?'current-password':'new-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Mínimo de 6 caracteres" style={{width:'100%',padding:13,border:'1px solid #e1e7ec',borderRadius:8,marginBottom:authMode==='login'?8:18}}/>{authMode==='login'&&<div style={{textAlign:'right',marginBottom:14}}><button type="button" onClick={()=>{setAuthMode('forgot');setAuthMessage('');}} style={{border:0,background:'none',color:'#315d7d',fontSize:12,fontWeight:700,cursor:'pointer'}}>Esqueci minha senha</button></div>}</>}{authMode==='reset'&&<><label style={{display:'block',fontSize:12,fontWeight:700,color:'#526174',marginBottom:7}}>Nova senha</label><input type="password" required minLength={6} autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Mínimo de 6 caracteres" style={{width:'100%',padding:13,border:'1px solid #e1e7ec',borderRadius:8,marginBottom:18}}/></>}<button type="submit" disabled={authBusy} style={{width:'100%',padding:13,border:0,borderRadius:8,background:'#173653',color:'#fff',fontWeight:700,cursor:'pointer'}}>{authBusy?'Aguarde...':authMode==='login'?'Entrar':authMode==='signup'?'Criar conta':authMode==='forgot'?'Enviar link de recuperação':'Salvar nova senha'}</button>{authMessage&&<p style={{fontSize:12,lineHeight:1.5,color:'#9a7138',marginTop:15}}>{authMessage}</p>}<p style={{fontSize:12,color:'#778493',textAlign:'center',marginTop:22}}><button type="button" onClick={()=>{setAuthMode('login');setAuthMessage('');setPassword('');}} style={{border:0,background:'none',color:'#315d7d',fontWeight:700,cursor:'pointer'}}>Voltar para entrar</button>{authMode==='login'&&<> · Ainda não tem conta? <button type="button" onClick={()=>{setAuthMode('signup');setAuthMessage('');}} style={{border:0,background:'none',color:'#315d7d',fontWeight:700,cursor:'pointer'}}>Criar conta</button></>}</p></form></div>;
 
  if(preachingMode && active) return <PreachingMode title={active.title} theme={active.theme} baseText={draft.baseText} introduction={draft.introduction} points={draft.points} topicDetails={draft.topicDetails} conclusion={draft.conclusion} onClose={()=>setPreachingMode(false)}/>;
 
  return <div className="app-shell">
   <aside className={mobile?'sidebar open':'sidebar'}><div className="brand"><div className="brand-mark"><BookOpen size={23}/></div><div><strong>Palavra Viva</strong><small>PREPARE • ORGANIZE • PROCLAME</small></div><button className="mobile-close" onClick={()=>setMobile(false)}><X/></button></div>
    <div className="workspace-label">ESPAÇO DE TRABALHO</div><nav>{nav.map(n=><button key={n.name} className={page===n.name?'nav-item selected':'nav-item'} onClick={()=>{setPage(n.name);setMobile(false);setActive(null)}}><n.icon size={18}/>{n.name}{n.name==='Mensagens'&&<span className="nav-count">{sermons.length}</span>}</button>)}</nav>
-   <div className="sidebar-bottom"><div className="holyrics-card"><div className="holyrics-icon"><Monitor size={18}/></div><div><b>Holyrics</b><small>Integração em breve</small></div><span className="status-dot"/></div><div className="profile"><div className="avatar">G</div><div><b>Meu espaço</b><small>{session.user.email}</small></div><button title="Sair da conta" onClick={signOut} style={{marginLeft:'auto',border:0,background:'transparent',color:'#aebdcb',cursor:'pointer'}}><LogOut size={17}/></button></div></div>
+   <div className="sidebar-bottom"><div className="holyrics-card"><div className="holyrics-icon"><Monitor size={18}/></div><div><b>Holyrics</b><small>Integração em breve</small></div><span className="status-dot"/></div><div className="profile"><div className="avatar">G</div><div><b>{isDemo?'Demonstração':'Meu espaço'}</b><small>{isDemo?'Conteúdo de exemplo':session?.user.email}</small></div>{!isDemo&&<button title="Sair da conta" onClick={signOut} style={{marginLeft:'auto',border:0,background:'transparent',color:'#aebdcb',cursor:'pointer'}}><LogOut size={17}/></button>}</div></div>
   </aside>
   {mobile&&<div className="scrim" onClick={()=>setMobile(false)}/>}
-  <main className="main"><header className="topbar"><button className="menu-btn" onClick={()=>setMobile(true)}><Menu/></button><div className="crumb">Workspace <ChevronRight size={14}/><b>{page}</b></div><div className="top-actions"><span className="cloud-status"><i/> Sincronizado na nuvem</span><button className="icon-btn"><Bell size={18}/></button><div className="avatar small">G</div></div></header>
+  <main className="main">{isDemo&&<div style={{padding:'10px 22px',background:'#fff4d8',color:'#785b20',textAlign:'center',fontSize:13,fontWeight:700}}>MODO DEMONSTRAÇÃO — conteúdo fictício; nada será salvo na sua conta. <button onClick={()=>{window.location.href=window.location.origin;}} style={{marginLeft:12,border:0,background:'transparent',color:'#785b20',textDecoration:'underline',cursor:'pointer',fontWeight:700}}>Ir para login</button></div>}<header className="topbar"><button className="menu-btn" onClick={()=>setMobile(true)}><Menu/></button><div className="crumb">Workspace <ChevronRight size={14}/><b>{page}</b></div><div className="top-actions"><span className="cloud-status"><i/> Sincronizado na nuvem</span><button className="icon-btn"><Bell size={18}/></button><div className="avatar small">G</div></div></header>
   {notice&&<div style={{margin:'15px auto 0',width:'90%',maxWidth:1080,padding:12,borderRadius:8,background:'#f7f1e5',color:'#84672f',fontSize:12}}>{notice}</div>}
   {page==='EditorApresentacao'?<section className="content editor-page">
    <button className="back-link" onClick={()=>{setPresentationMode(false);setPage('Apresentações')}}><ArrowLeft size={16}/> Voltar às apresentações</button>
