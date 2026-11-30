@@ -839,3 +839,35 @@ footer{color:#858690!important;border-color:#2a2b32!important}
 .ide-shortcuts .quick-access-grid button svg{color:#ffd400}
 @media(max-width:900px){.ide-home-columns{grid-template-columns:1fr}.ide-verse-panel{min-height:190px}.ide-shortcuts .quick-access-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.ide-greeting{align-items:flex-start;flex-direction:column}.ide-greeting .primary{width:100%;justify-content:center}.ide-next-sermon{min-height:255px;padding:23px 19px;background-position:62% center}.ide-next-copy{max-width:78%}.ide-next-copy h2{font-size:24px!important}.ide-next-copy p{font-size:11px}.ide-next-meta{display:none}.ide-metrics{gap:7px}.ide-metrics>div{padding:12px 10px;min-height:112px}.ide-metrics small{font-size:7px;letter-spacing:.5px}.ide-metrics b{font-size:24px}.ide-metric-icon{width:29px;height:29px}.ide-home-columns{margin-top:17px}.ide-recent-panel,.ide-verse-panel{padding:15px}.ide-shortcuts .quick-access-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ide-shortcuts .quick-access-grid button{min-height:77px}}
+
+
+/* Alternância de tema claro/escuro */
+.theme-toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid #e5e9ed;border-radius:8px;padding:7px 10px;font-size:11px;color:#536579;background:#fff}
+.theme-toggle .theme-moon{display:none}
+.dark-mode{background:#101820;color:#e6edf3}
+.dark-mode .main{background:#101820}
+.dark-mode .topbar,.dark-mode .stat-card,.dark-mode .sermon-list,.dark-mode .sermon-row,.dark-mode .editor-card,.dark-mode .reading-card,.dark-mode .coming-card,.dark-mode .search-box,.dark-mode .bible-toolbar,.dark-mode .bible-verses,.dark-mode .bible-favorites,.dark-mode .presentation-editor-card{background:#18232e;border-color:#2c3946;color:#e6edf3}
+.dark-mode .topbar{border-bottom-color:#2c3946}
+.dark-mode .crumb b,.dark-mode h1,.dark-mode .section-title h2,.dark-mode .stat-card strong,.dark-mode .sermon-info b,.dark-mode .editor-toolbar b,.dark-mode .editor-section-heading b,.dark-mode .reading-card>h2,.dark-mode .reading-section p,.dark-mode .bible-reading-head h3,.dark-mode .coming-card h2{color:#e6edf3}
+.dark-mode .welcome-row p,.dark-mode .page-heading p,.dark-mode .section-title p,.dark-mode .stat-card>span,.dark-mode .stat-card small,.dark-mode .sermon-info span,.dark-mode .editor-section-heading span,.dark-mode .editor-foot,.dark-mode .reading-meta,.dark-mode .coming-card p{color:#a7b4c1}
+.dark-mode .sermon-row{border-bottom-color:#2b3743}
+.dark-mode .sermon-row:hover{background:#202e3b}
+.dark-mode .search-box input,.dark-mode .editor-card input,.dark-mode .editor-card textarea,.dark-mode .bible-version select,.dark-mode .presentation-editor-card select{background:#111b24;border-color:#354554;color:#e6edf3}
+.dark-mode .reading-scripture,.dark-mode .reading-notes,.dark-mode .bible-favorites{background:#202d38}
+.dark-mode .reading-scripture p,.dark-mode .reading-points li p{color:#d4dde5}
+.dark-mode .bible-verse{border-bottom-color:#2b3743}
+.dark-mode .bible-verse p{color:#dce5ed}
+.dark-mode .bible-verse.marked{background:#332f25}
+.dark-mode .bible-tabs{border-bottom-color:#35424e}
+.dark-mode .bible-tabs button{color:#a7b4c1}
+.dark-mode .bible-tabs button.active{color:#e8ca8e}
+.dark-mode .bible-reading-head,.dark-mode .bible-intro h2{color:#e6edf3}
+.dark-mode .preview-button,.dark-mode .chapter-arrows button,.dark-mode .add-point{background:#202d38;border-color:#3a4a58;color:#d8e3ec}
+.dark-mode .outline-number,.dark-mode .sermon-symbol,.dark-mode .verse-number{background:#283746;color:#c2d3e2}
+.dark-mode footer{border-top-color:#2c3946;color:#9eacb9}
+.dark-mode .theme-toggle{background:#263542;border-color:#455664;color:#f1d79f}
+.dark-mode .theme-toggle .theme-sun{display:block}
+.dark-mode .theme-toggle .theme-moon{display:none}
+.app-shell:not(.dark-mode) .theme-toggle .theme-moon{display:block}
+.app-shell:not(.dark-mode) .theme-toggle .theme-sun{display:none}
+@media(max-width:560px){.theme-toggle{padding:7px 8px}.theme-toggle span{display:none}}
