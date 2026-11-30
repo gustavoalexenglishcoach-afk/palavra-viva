@@ -121,12 +121,20 @@ export default async function handler(req: any, res: any) {
       const [, book, chapter] = match;
       const body = await jsonFetch('https://abibliadigital.api.br/api/verses/' +
         encodeURIComponent(externalVersion) + '/' + encodeURIComponent(book) + '/' + chapter);
-      const data = (body.verses || []).map((v: any) => ({
-        id: book + '.' + chapter + '.' + v.number,
-        reference: book + '.' + chapter + '.' + v.number,
-        number: String(v.number),
-        text: v.text || ''
-      }));
+      const data = (body.verses || []).map((v: any) => {
+        const rawText = String(v.text || '');
+        // Algumas edições, como A Mensagem, agrupam vários versículos em um bloco
+        // e incluem a faixa (ex.: "16-18") no início do texto.
+        const range = rawText.match(/^\s*(\d+(?:\s*[-–]\s*\d+)?)\s+/);
+        const number = range ? range[1].replace(/\s+/g, '') : String(v.number);
+        const text = range ? rawText.slice(range[0].length) : rawText;
+        return {
+          id: book + '.' + chapter + '.' + number,
+          reference: book + '.' + chapter + '.' + number,
+          number,
+          text
+        };
+      });
       res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
       return res.status(200).json({
         data,
