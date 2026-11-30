@@ -119,7 +119,7 @@ export default async function handler(req: any, res: any) {
     }
 
     if (isExternalBible && action === 'verses' && typeof chapterId === 'string') {
-      const match = chapterId.match(/^ab:([^:]+):(\\d+)$/);
+      const match = chapterId.match(/^ab:([^:]+):(\d+)$/);
       if (!match) return res.status(400).json({ error: 'Capítulo inválido.' });
       const [, book, chapter] = match;
       const body = await jsonFetch('https://abibliadigital.api.br/api/verses/' +
@@ -161,7 +161,7 @@ export default async function handler(req: any, res: any) {
     }
 
     if (isOpenBible && action === 'verses' && typeof chapterId === 'string') {
-      const match = chapterId.match(/^ao:([^:]+):([^:]+):(\\d+)$/);
+      const match = chapterId.match(/^ao:([^:]+):([^:]+):(\d+)$/);
       if (!match || match[1] !== openId) return res.status(400).json({ error: 'Capítulo inválido.' });
       const [, translation, book, chapter] = match;
       const body = await jsonFetch(`https://bible.helloao.org/api/${encodeURIComponent(translation)}/${encodeURIComponent(book)}/${chapter}.simple.json`);
