@@ -20,6 +20,7 @@ export default function ProjectionRoom({presentations=[],viewer=false,initialCod
  const [manualTitle,setManualTitle]=useState('Palavra Viva');
  const [manualBody,setManualBody]=useState('Bem-vindos!');
  const activeSlide=viewer?publicRoom?.slides?.[publicRoom.slide_index]:room?.slides?.[room.slide_index];
+ const viewerBackground=activeSlide?.background&&activeSlide.background!=='auto'&&activeSlide.background.startsWith('https://images.unsplash.com/')?activeSlide.background:'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1920&q=85';
 
  useEffect(()=>{
   if(!viewer||!initialCode)return;
@@ -60,13 +61,14 @@ export default function ProjectionRoom({presentations=[],viewer=false,initialCod
   if(!room)return;
   const {data,error}=await supabase.from('projection_rooms').update(fields).eq('id',room.id).select().single();
   if(error){setMessage('Não foi possível atualizar a projeção.');return;}
+  if(fields.active===false){setRoom(null);return;}
   setRoom({...data,slides:slideArray(data.slides)});
  };
  const startSaved=()=>{const p=presentations.find(x=>x.id===selected);if(p)void start(slideArray(p.slides),p.title);};
  const startManual=()=>void start([{id:'1',title:manualTitle,body:manualBody}],manualTitle);
  const shareUrl=typeof window!=='undefined'&&room?window.location.origin+'/?telao='+room.viewer_token:'';
 
- if(viewer)return <main className="projection-screen">{publicRoom?.active&&activeSlide?<><div className="projection-live"><Radio size={15}/> PALAVRA VIVA • AO VIVO</div><div className="projection-slide"><div className="projection-kicker">{publicRoom.title}</div><h1>{activeSlide.title}</h1><p>{activeSlide.body}</p></div><div className="projection-counter">{publicRoom.slide_index+1} / {publicRoom.slides.length}</div></>:<div className="projection-wait"><Monitor size={48}/><h1>Palavra Viva</h1><p>{message||'Aguardando o início da transmissão...'}</p></div>}</main>;
+ if(viewer)return <main className="projection-screen" style={{backgroundImage:`linear-gradient(90deg,rgba(7,15,13,.82),rgba(7,15,13,.48)),url("${viewerBackground}")`,backgroundSize:'cover',backgroundPosition:'center'}}> {publicRoom?.active&&activeSlide?<><div className="projection-live"><Radio size={15}/> PALAVRA VIVA • AO VIVO</div><div className="projection-slide"><div className="projection-kicker">{publicRoom.title}</div><h1>{activeSlide.title}</h1><p>{activeSlide.body}</p></div><div className="projection-counter">{publicRoom.slide_index+1} / {publicRoom.slides.length}</div></>:<div className="projection-wait"><Monitor size={48}/><h1>Palavra Viva</h1><p>{message||'Aguardando o início da transmissão...'}</p></div>}</main>;
 
  return <section className="content projection-page">
   <div className="page-heading"><div><span className="eyebrow">TELÃO EM TEMPO REAL</span><h1>Projeção sincronizada</h1><p>Controle os slides pelo celular e exiba em outro computador, sem login no telão.</p></div></div>
