@@ -137,7 +137,8 @@ export default function App(){
 
  const filtered=useMemo(()=>sermons.filter(s=>(s.title+' '+s.theme).toLowerCase().includes(query.toLowerCase())),[sermons,query]);
  const create=()=>{setActive(null);setTitle('');setTheme('');setDraft(emptyDraft());setExpandedTopics([0]);setViewMode(false);setNotice('');setPage('Editor');};
- const edit=(s:Sermon)=>{setActive(s);setTitle(s.title);setTheme(s.theme);setDraft(readDraft(s.content));setExpandedTopics([0]);setViewMode(false);setNotice('');setPage('Editor');};
+ const edit=(s:Sermon)=>{setActive(s);setTitle(s.title);setTheme(s.theme);setDraft(readDraft(s.content));setExpandedTopics([0]);setViewMode(false);setPreachingMode(false);setNotice('');setPage('Editor');};
+ const startPreaching=(s:Sermon)=>{setActive(s);setTitle(s.title);setTheme(s.theme);setDraft(readDraft(s.content));setPreachingMode(true);setNotice('');};
  const save=async()=>{
   if(isDemo){setNotice('Modo demonstração: alterações não são salvas. Entre na sua conta para guardar seu conteúdo.');return;}
   if(!title.trim()||!session?.user)return;
@@ -304,7 +305,7 @@ export default function App(){
  <label>Título da mensagem</label><input className="title-input" placeholder="Ex.: A fé que move montanhas" value={title} onChange={e=>setTitle(e.target.value)}/>
  <label>Tema ou categoria</label><input placeholder="Ex.: Fé, família, oração..." value={theme} onChange={e=>setTheme(e.target.value)}/>
  <label>Tipo de pregação</label><select className="title-input" value={draft.sermonType} onChange={e=>setDraft(d=>({...d,sermonType:e.target.value}))}><option value="">Não definido</option><option value="Expositiva">Expositiva</option><option value="Temática">Temática</option><option value="Textual">Textual</option></select>
- <div className="duration-picker"><span>Tempo de mensagem</span><div>{['20','30','40','50','60','70','80'].map(value=><button type="button" key={value} className={draft.duration===value?'selected':''} onClick={()=>setDraft(d=>({...d,duration:value}))}>{value} min</button>)}</div></div>
+ <div className="duration-picker"><span>Tempo de mensagem</span><div>{['20','30','40','50','60','90'].map(value=><button type="button" key={value} className={draft.duration===value?'selected':''} onClick={()=>setDraft(d=>({...d,duration:value}))}>{value} min</button>)}</div></div>
  <div className="linked-event-row"><span>◷ Eventos vinculados</span><button type="button" onClick={()=>setPage('Agenda')}>＋ Abrir agenda</button></div>
  <div className="editor-divider"/>
  <div className="editor-section-heading"><div><b>Tópicos</b><span>Preencha os campos no seu ritmo. Você decide o conteúdo.</span></div></div>
@@ -324,7 +325,7 @@ export default function App(){
      <span className="hero-tag">{sermons.length?'CONTINUE DE ONDE PAROU':'SEU ESPAÇO DE PREPARAÇÃO'}</span>
      <h2>{sermons[0]?.title||'Sua próxima mensagem começa aqui.'}</h2>
      <p>{sermons[0]?.theme||'Reúna suas anotações, referências bíblicas e ideias em um só lugar.'}</p>
-     <button className="hero-button" onClick={()=>sermons.length?edit(sermons[0]):create()}>{sermons.length?'Continuar preparando':'Criar primeira mensagem'} <ChevronRight size={17}/></button>
+     <button className="hero-button" onClick={()=>sermons.length?startPreaching(sermons[0]):create()}>{sermons.length?'Iniciar pregação':'Criar primeira mensagem'} <ChevronRight size={17}/></button>
     </div>
     <div className="hero-art"><span className="hero-art-kicker">PALAVRA VIVA</span><span className="hero-art-verse">PREPARE<br/>ORGANIZE<br/><b>PROCLAME</b></span></div>
    </div>
