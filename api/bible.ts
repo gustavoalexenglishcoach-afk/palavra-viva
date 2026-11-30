@@ -124,7 +124,7 @@ export default async function handler(req: any, res: any) {
       const mapped = (body.verses || []).map((v: any) => {
         const rawText = String(v.text || '');
         // A Mensagem pode agrupar vários versículos no mesmo bloco (ex.: 16-18).
-        const range = rawText.match(/^\\s*(\\d+)(?:\\s*[-–]\\s*(\\d+))?\\s+/);
+        const range = rawText.match(/^\s*(\d+)(?:\s*[-–]\s*(\d+))?\s+/);
         const first = range ? Number(range[1]) : Number(v.number);
         const last = range?.[2] ? Number(range[2]) : first;
         const number = range ? (last > first ? first + '-' + last : String(first)) : String(v.number);
