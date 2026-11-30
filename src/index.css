@@ -901,3 +901,54 @@ footer{color:#858690!important;border-color:#2a2b32!important}
 .app-shell:not(.dark-mode) .cloud-status{color:#718091}
 .app-shell:not(.dark-mode) .icon-btn{color:#647487}
 .app-shell:not(.dark-mode) .theme-toggle{background:#f8f3e7;border-color:#e8d8b3;color:#87651e}
+
+
+/* Tema claro completo: sobrescreve a base IDE escura nas telas internas */
+:root{color-scheme:light}
+.app-shell.dark-mode{color-scheme:dark}
+.app-shell:not(.dark-mode),.app-shell:not(.dark-mode) .main{background:#f4f6f8!important;color:#263445!important}
+.app-shell:not(.dark-mode) .sidebar{background:#fff!important;border-right:1px solid #e4e9ee!important;color:#344253!important}
+.app-shell:not(.dark-mode) .brand-mark{background:#f2e7cc!important;color:#263445!important}
+.app-shell:not(.dark-mode) .brand small,.app-shell:not(.dark-mode) .workspace-label{color:#84909c!important}
+.app-shell:not(.dark-mode) .nav-item{color:#596a7b!important}
+.app-shell:not(.dark-mode) .nav-item:hover,.app-shell:not(.dark-mode) .nav-item.selected{background:#f2f4f6!important;color:#9a7625!important}
+.app-shell:not(.dark-mode) .nav-item.selected{box-shadow:inset 3px 0 #c5a45d!important}
+.app-shell:not(.dark-mode) .nav-count{background:#edf0f3!important;color:#647487!important}
+.app-shell:not(.dark-mode) .holyrics-card{background:#f8f5ed!important;border-color:#e8dfca!important}
+.app-shell:not(.dark-mode) .holyrics-icon{background:#efe5ce!important;color:#9a7625!important}
+.app-shell:not(.dark-mode) .holyrics-card small,.app-shell:not(.dark-mode) .profile small{color:#84909c!important}
+.app-shell:not(.dark-mode) .profile{border-color:#e4e9ee!important;color:#344253!important}
+.app-shell:not(.dark-mode) .topbar{background:#fff!important;border-color:#e4e9ee!important;color:#344253!important}
+.app-shell:not(.dark-mode) .crumb,.app-shell:not(.dark-mode) .cloud-status{color:#8793a0!important}
+.app-shell:not(.dark-mode) .crumb b,.app-shell:not(.dark-mode) h1,.app-shell:not(.dark-mode) .section-title h2{color:#263445!important}
+.app-shell:not(.dark-mode) .icon-btn,.app-shell:not(.dark-mode) .menu-btn{color:#647487!important}
+.app-shell:not(.dark-mode) .welcome-row p,.app-shell:not(.dark-mode) .page-heading p,.app-shell:not(.dark-mode) .section-title p{color:#788695!important}
+.app-shell:not(.dark-mode) .eyebrow{color:#9a7625!important}
+.app-shell:not(.dark-mode) .stat-card,.app-shell:not(.dark-mode) .sermon-list,.app-shell:not(.dark-mode) .sermon-row,.app-shell:not(.dark-mode) .editor-card,.app-shell:not(.dark-mode) .reading-card,.app-shell:not(.dark-mode) .coming-card,.app-shell:not(.dark-mode) .agenda-card,.app-shell:not(.dark-mode) .folder-card,.app-shell:not(.dark-mode) .reference-editor-card,.app-shell:not(.dark-mode) .presentation-editor-card,.app-shell:not(.dark-mode) .agenda-event,.app-shell:not(.dark-mode) .folder-sidebar,.app-shell:not(.dark-mode) .folder-content,.app-shell:not(.dark-mode) .projection-card,.app-shell:not(.dark-mode) .bible-toolbar,.app-shell:not(.dark-mode) .bible-verses,.app-shell:not(.dark-mode) .bible-favorites,.app-shell:not(.dark-mode) .bible-tabs{background:#fff!important;border-color:#e4e9ee!important;color:#344253!important}
+.app-shell:not(.dark-mode) .stat-card>span,.app-shell:not(.dark-mode) .stat-card small,.app-shell:not(.dark-mode) .sermon-info span,.app-shell:not(.dark-mode) .editor-foot,.app-shell:not(.dark-mode) .agenda-footnote,.app-shell:not(.dark-mode) .bible-footnote{color:#7e8b98!important}
+.app-shell:not(.dark-mode) .stat-card strong,.app-shell:not(.dark-mode) .sermon-info b,.app-shell:not(.dark-mode) .editor-toolbar b,.app-shell:not(.dark-mode) .editor-section-heading b,.app-shell:not(.dark-mode) .reading-card>h2,.app-shell:not(.dark-mode) .coming-card h2,.app-shell:not(.dark-mode) .agenda-event-info b,.app-shell:not(.dark-mode) .bible-reading-head h3,.app-shell:not(.dark-mode) .folder-content h2{color:#263445!important}
+.app-shell:not(.dark-mode) .sermon-row,.app-shell:not(.dark-mode) .sermon-list{border-color:#e4e9ee!important}
+.app-shell:not(.dark-mode) .sermon-row:hover{background:#f8fafb!important}
+.app-shell:not(.dark-mode) .sermon-symbol,.app-shell:not(.dark-mode) .stat-icon,.app-shell:not(.dark-mode) .outline-number,.app-shell:not(.dark-mode) .verse-number{background:#f1f4f7!important;color:#9a7625!important}
+.app-shell:not(.dark-mode) .pill{background:#f7f0df!important;color:#8b6b2b!important}
+.app-shell:not(.dark-mode) .search-box{background:#fff!important;border-color:#e1e7ec!important;color:#647487!important}
+.app-shell:not(.dark-mode) .search-box input,.app-shell:not(.dark-mode) .editor-card input,.app-shell:not(.dark-mode) .editor-card textarea,.app-shell:not(.dark-mode) .reference-editor-card input,.app-shell:not(.dark-mode) .reference-editor-card textarea,.app-shell:not(.dark-mode) .reference-editor-card select,.app-shell:not(.dark-mode) .presentation-editor-card input,.app-shell:not(.dark-mode) .presentation-editor-card textarea,.app-shell:not(.dark-mode) .presentation-editor-card select,.app-shell:not(.dark-mode) .bible-version select,.app-shell:not(.dark-mode) .folder-create-row input,.app-shell:not(.dark-mode) .folder-sermon select,.app-shell:not(.dark-mode) .agenda-form input,.app-shell:not(.dark-mode) .agenda-form textarea{background:#fff!important;border-color:#dce3e9!important;color:#344253!important}
+.app-shell:not(.dark-mode) .reference-editor-card .topic-card{background:#fbfaf7!important;border-color:#e8d8b3!important}
+.app-shell:not(.dark-mode) .reference-editor-card .topic-card-heading{background:#f7f0df!important}
+.app-shell:not(.dark-mode) .reference-editor-card .topic-card-heading b{color:#715a2b!important}
+.app-shell:not(.dark-mode) .reference-editor-card label,.app-shell:not(.dark-mode) .presentation-editor-card label,.app-shell:not(.dark-mode) .editor-card label{color:#526174!important}
+.app-shell:not(.dark-mode) .duration-picker button,.app-shell:not(.dark-mode) .preview-button,.app-shell:not(.dark-mode) .chapter-arrows button,.app-shell:not(.dark-mode) .add-point,.app-shell:not(.dark-mode) .folder-filter{background:#f8fafb!important;border-color:#dce5ec!important;color:#466783!important}
+.app-shell:not(.dark-mode) .duration-picker button.selected{background:#e7c989!important;border-color:#d2b36e!important;color:#263445!important}
+.app-shell:not(.dark-mode) .reading-scripture,.app-shell:not(.dark-mode) .reading-notes,.app-shell:not(.dark-mode) .bible-favorites,.app-shell:not(.dark-mode) .agenda-date{background:#f6f7f9!important;color:#344253!important}
+.app-shell:not(.dark-mode) .reading-scripture p,.app-shell:not(.dark-mode) .reading-points li p,.app-shell:not(.dark-mode) .bible-verse p,.app-shell:not(.dark-mode) .agenda-event-info span{color:#526174!important}
+.app-shell:not(.dark-mode) .bible-verse,.app-shell:not(.dark-mode) .bible-tabs{border-color:#e4e9ee!important}
+.app-shell:not(.dark-mode) .bible-tabs button{color:#647487!important}
+.app-shell:not(.dark-mode) .bible-tabs button.active{color:#9a7625!important}
+.app-shell:not(.dark-mode) .agenda-delete,.app-shell:not(.dark-mode) .folder-delete{background:#f7f1ef!important;color:#a36e61!important}
+.app-shell:not(.dark-mode) .agenda-notice,.app-shell:not(.dark-mode) .projection-message{background:#f8f3e7!important;border-color:#e8d8b3!important;color:#715a2b!important}
+.app-shell:not(.dark-mode) .projection-url,.app-shell:not(.dark-mode) .projection-code{background:#f6f7f9!important;color:#344253!important}
+.app-shell:not(.dark-mode) footer{color:#84909c!important;border-color:#e4e9ee!important}
+.app-shell:not(.dark-mode) .reference-bottom-nav{background:#fff!important;border-color:#e4e9ee!important;box-shadow:0 -8px 24px #1b2b3a12!important}
+.app-shell:not(.dark-mode) .reference-bottom-nav button{color:#718091!important}
+.app-shell:not(.dark-mode) .reference-bottom-nav button.active{color:#9a7625!important}
+.app-shell:not(.dark-mode) .theme-toggle{background:#f8f3e7!important;border-color:#e8d8b3!important;color:#87651e!important}
