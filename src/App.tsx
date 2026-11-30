@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, FormEvent } from 'react';
 import { Session } from '@supabase/supabase-js';
-import { BookOpen, LayoutDashboard, NotebookPen, FolderOpen, Presentation, Search, Plus, Bell, ChevronRight, BookMarked, MoreHorizontal, Menu, X, Save, ArrowLeft, Monitor, LogOut, Trash2, Timer, CalendarDays } from 'lucide-react';
+import { BookOpen, LayoutDashboard, NotebookPen, FolderOpen, Presentation, Search, Plus, Bell, ChevronRight, BookMarked, MoreHorizontal, Menu, X, Save, ArrowLeft, Monitor, LogOut, Trash2, Timer, CalendarDays, Sun, Moon } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import BibleReader from './components/BibleReader';
 import PreachingMode from './components/PreachingMode';
@@ -84,6 +84,8 @@ export default function App(){
  const [active,setActive]=useState<Sermon|null>(null);
  const [query,setQuery]=useState('');
  const [mobile,setMobile]=useState(false);
+ const [darkMode,setDarkMode]=useState(()=>{try{return localStorage.getItem('palavra-viva-theme')==='dark';}catch{return false;}});
+ useEffect(()=>{try{localStorage.setItem('palavra-viva-theme',darkMode?'dark':'light');}catch{}},[darkMode]);
  const [title,setTitle]=useState('');
  const [theme,setTheme]=useState('');
  const [draft,setDraft]=useState<SermonDraft>(emptyDraft());
@@ -273,13 +275,13 @@ export default function App(){
 
  if(preachingMode && active) return <PreachingMode duration={Number(draft.duration)||40} title={active.title} theme={active.theme} baseText={draft.baseText} introduction={draft.introduction} points={draft.points} topicDetails={draft.topicDetails} conclusion={draft.conclusion} onClose={()=>setPreachingMode(false)}/>;
 
- return <div className="app-shell">
+ return <div className={darkMode?"app-shell dark-mode":"app-shell"}>
   <aside className={mobile?'sidebar open':'sidebar'}><div className="brand"><div className="brand-mark"><BookOpen size={23}/></div><div><strong>Palavra Viva</strong><small>PREPARE • ORGANIZE • PROCLAME</small></div><button className="mobile-close" onClick={()=>setMobile(false)}><X/></button></div>
    <div className="workspace-label">ESPAÇO DE TRABALHO</div><nav>{nav.map(n=><button key={n.name} className={page===n.name?'nav-item selected':'nav-item'} onClick={()=>{setPage(n.name);setMobile(false);setActive(null)}}><n.icon size={18}/>{n.name}{n.name==='Mensagens'&&<span className="nav-count">{sermons.length}</span>}</button>)}</nav>
    <div className="sidebar-bottom"><div className="holyrics-card"><div className="holyrics-icon"><Monitor size={18}/></div><div><b>Holyrics</b><small>Integração em breve</small></div><span className="status-dot"/></div><div className="profile"><div className="avatar">G</div><div><b>{isDemo?'Demonstração':'Meu espaço'}</b><small>{isDemo?'Conteúdo de exemplo':session?.user.email}</small></div>{!isDemo&&<button title="Sair da conta" onClick={signOut} style={{marginLeft:'auto',border:0,background:'transparent',color:'#aebdcb',cursor:'pointer'}}><LogOut size={17}/></button>}</div></div>
   </aside>
   {mobile&&<div className="scrim" onClick={()=>setMobile(false)}/>}
-  <main className="main">{isDemo&&<div style={{padding:'10px 22px',background:'#fff4d8',color:'#785b20',textAlign:'center',fontSize:13,fontWeight:700}}>MODO DEMONSTRAÇÃO — conteúdo fictício; nada será salvo na sua conta. <button onClick={()=>{window.location.href=window.location.origin;}} style={{marginLeft:12,border:0,background:'transparent',color:'#785b20',textDecoration:'underline',cursor:'pointer',fontWeight:700}}>Ir para login</button></div>}<header className="topbar"><button className="menu-btn" onClick={()=>setMobile(true)}><Menu/></button><div className="crumb">Workspace <ChevronRight size={14}/><b>{page}</b></div><div className="top-actions"><span className="cloud-status"><i/> Sincronizado na nuvem</span><button className="icon-btn"><Bell size={18}/></button><div className="avatar small">G</div></div></header>
+  <main className="main">{isDemo&&<div style={{padding:'10px 22px',background:'#fff4d8',color:'#785b20',textAlign:'center',fontSize:13,fontWeight:700}}>MODO DEMONSTRAÇÃO — conteúdo fictício; nada será salvo na sua conta. <button onClick={()=>{window.location.href=window.location.origin;}} style={{marginLeft:12,border:0,background:'transparent',color:'#785b20',textDecoration:'underline',cursor:'pointer',fontWeight:700}}>Ir para login</button></div>}<header className="topbar"><button className="menu-btn" onClick={()=>setMobile(true)}><Menu/></button><div className="crumb">Workspace <ChevronRight size={14}/><b>{page}</b></div><div className="top-actions"><span className="cloud-status"><i/> Sincronizado na nuvem</span><button className="icon-btn theme-toggle" type="button" onClick={()=>setDarkMode(value=>!value)} aria-label={darkMode?"Ativar modo claro":"Ativar modo escuro"} title={darkMode?"Ativar modo claro":"Ativar modo escuro"}><Sun className="theme-sun" size={18}/><Moon className="theme-moon" size={18}/><span>{darkMode?"Claro":"Escuro"}</span></button><button className="icon-btn"><Bell size={18}/></button><div className="avatar small">G</div></div></header>
   {notice&&<div style={{margin:'15px auto 0',width:'90%',maxWidth:1080,padding:12,borderRadius:8,background:'#f7f1e5',color:'#84672f',fontSize:12}}>{notice}</div>}
   {page==='EditorApresentacao'?<section className="content editor-page">
    <button className="back-link" onClick={()=>{setPresentationMode(false);setPage('Apresentações')}}><ArrowLeft size={16}/> Voltar às apresentações</button>
