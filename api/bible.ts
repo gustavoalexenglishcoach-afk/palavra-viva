@@ -38,8 +38,7 @@ export default async function handler(req: any, res: any) {
         })
         .catch(() => []);
 
-      // Free Use Bible API: only include Portuguese translations with clearly
-      // detected permissions for redistribution/use, or explicit public-domain status.
+      // Free Use Bible API:      // detected permissions for redistribution/use, or explicit public-domain status.
  only include Portuguese translations with clearly
     // detected permissions for redistribution/use, or explicit public-domain status.
     if (action === 'bibles') {
