@@ -952,3 +952,5 @@ footer{color:#858690!important;border-color:#2a2b32!important}
 .app-shell:not(.dark-mode) .reference-bottom-nav button{color:#718091!important}
 .app-shell:not(.dark-mode) .reference-bottom-nav button.active{color:#9a7625!important}
 .app-shell:not(.dark-mode) .theme-toggle{background:#f8f3e7!important;border-color:#e8d8b3!important;color:#87651e!important}
+
+body:has(.app-shell:not(.dark-mode)){background:#f4f6f8!important;color:#263445!important}
