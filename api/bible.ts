@@ -121,20 +121,30 @@ export default async function handler(req: any, res: any) {
       const [, book, chapter] = match;
       const body = await jsonFetch('https://abibliadigital.api.br/api/verses/' +
         encodeURIComponent(externalVersion) + '/' + encodeURIComponent(book) + '/' + chapter);
-      const data = (body.verses || []).map((v: any) => {
+      const mapped = (body.verses || []).map((v: any) => {
         const rawText = String(v.text || '');
-        // Algumas edições, como A Mensagem, agrupam vários versículos em um bloco
-        // e incluem a faixa (ex.: "16-18") no início do texto.
-        const range = rawText.match(/^\s*(\d+(?:\s*[-–]\s*\d+)?)\s+/);
-        const number = range ? range[1].replace(/\s+/g, '') : String(v.number);
-        const text = range ? rawText.slice(range[0].length) : rawText;
+        // A Mensagem pode agrupar vários versículos no mesmo bloco (ex.: 16-18).
+        const range = rawText.match(/^\\s*(\\d+)(?:\\s*[-–]\\s*(\\d+))?\\s+/);
+        const first = range ? Number(range[1]) : Number(v.number);
+        const last = range?.[2] ? Number(range[2]) : first;
+        const number = range ? (last > first ? first + '-' + last : String(first)) : String(v.number);
         return {
           id: book + '.' + chapter + '.' + number,
           reference: book + '.' + chapter + '.' + number,
           number,
-          text
+          first,
+          last,
+          text: range ? rawText.slice(range[0].length) : rawText
         };
-      });
+      }).filter((v: any) => Number.isFinite(v.first) && v.first > 0);
+
+      // Remove registros individuais repetidos quando o mesmo trecho já veio
+      // dentro de um bloco agrupado. Mantém os blocos originais e sua ordem bíblica.
+      const grouped = mapped.filter((v: any) => v.last > v.first);
+      const data = mapped
+        .filter((v: any) => v.last > v.first || !grouped.some((g: any) => v.first >= g.first && v.first <= g.last))
+        .sort((a: any, b: any) => a.first - b.first || a.last - b.last)
+        .map(({ first, last, ...verse }: any) => verse);
       res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
       return res.status(200).json({
         data,
