@@ -10,7 +10,37 @@ export default async function handler(req: any, res: any) {
   };
 
   try {
-    // Free Use Bible API: only include Portuguese translations with clearly
+    // ABíbliaDigital: catálogo público com NVI, NVT e A Mensagem.
+    // O texto é consultado sob demanda; não é copiado para o banco do Palavra Viva.
+    if (action === 'bibles') {
+      const externalPromise = jsonFetch('https://abibliadigital.api.br/api/versions')
+        .then((body: any) => {
+          const versions = Array.isArray(body) ? body : (body.versions || body.data || []);
+          const labels: Record<string, string> = {
+            nvi: 'Nova Versão Internacional',
+            nvt: 'Nova Versão Transformadora',
+            mens: 'A Mensagem'
+          };
+          return versions
+            .map((v: any) => String(v.version || v.id || '').toLowerCase())
+            .filter((id: string) => !!labels[id])
+            .map((id: string) => ({
+              id: 'ab:' + id,
+              name: labels[id],
+              nameLocal: labels[id],
+              abbreviation: id.toUpperCase(),
+              abbreviationLocal: id.toUpperCase(),
+              language: { id: 'por', nameLocal: 'Português' },
+              provider: 'ab',
+              licenseNotice: 'Texto fornecido pela ABíbliaDigital. Consulte as informações de direitos da tradução.',
+              licenseUrl: 'https://abibliadigital.api.br/'
+            }));
+        })
+        .catch(() => []);
+
+      // Free Use Bible API: only include Portuguese translations with clearly
+      // detected permissions for redistribution/use, or explicit public-domain status.
+ only include Portuguese translations with clearly
     // detected permissions for redistribution/use, or explicit public-domain status.
     if (action === 'bibles') {
       const freePromise = jsonFetch('https://bible.helloao.org/api/available_translations.json')
@@ -51,14 +81,61 @@ export default async function handler(req: any, res: any) {
           }
         } catch { /* The open catalogue remains available if API.Bible is offline. */ }
       }
-      const freeBibles = await freePromise;
-      const data = [...apiBibles, ...freeBibles].sort((a: any, b: any) => {
+      const [freeBibles, externalBibles] = await Promise.all([freePromise, externalPromise]);
+      const data = [...apiBibles, ...freeBibles, ...externalBibles].sort((a: any, b: any) => {
         const aa = (a.abbreviationLocal || a.abbreviation || '').toUpperCase() === 'ARA' ? 0 : 1;
         const bb = (b.abbreviationLocal || b.abbreviation || '').toUpperCase() === 'ARA' ? 0 : 1;
         return aa - bb || String(a.nameLocal || a.name).localeCompare(String(b.nameLocal || b.name), 'pt-BR');
       });
       res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
       return res.status(200).json({ data });
+    }
+
+    const isExternalBible = typeof bibleId === 'string' && bibleId.startsWith('ab:');
+    const externalVersion = isExternalBible ? bibleId.slice(3) : '';
+
+    if (isExternalBible && action === 'books') {
+      const body = await jsonFetch('https://abibliadigital.api.br/api/books');
+      const books = Array.isArray(body) ? body : (body.books || body.data || []);
+      const data = books.map((b: any) => ({
+        id: b.abbrev?.pt || b.abbrev || b.id,
+        name: b.name,
+        nameLong: b.name,
+        abbreviation: b.abbrev?.pt || ''
+      })).filter((b: any) => b.id && b.name);
+      res.setHeader('Cache-Control', 's-maxage=86400, stale-while-revalidate=604800');
+      return res.status(200).json({ data });
+    }
+
+    if (isExternalBible && action === 'chapters' && bookId) {
+      const body = await jsonFetch('https://abibliadigital.api.br/api/books/' + encodeURIComponent(bookId));
+      const count = Number(body.chapters || body.book?.chapters || 0);
+      const data = Array.from({ length: count }, (_, index) => ({
+        id: 'ab:' + bookId + ':' + (index + 1),
+        number: String(index + 1)
+      }));
+      res.setHeader('Cache-Control', 's-maxage=86400, stale-while-revalidate=604800');
+      return res.status(200).json({ data });
+    }
+
+    if (isExternalBible && action === 'verses' && typeof chapterId === 'string') {
+      const match = chapterId.match(/^ab:([^:]+):(\\d+)$/);
+      if (!match) return res.status(400).json({ error: 'Capítulo inválido.' });
+      const [, book, chapter] = match;
+      const body = await jsonFetch('https://abibliadigital.api.br/api/verses/' +
+        encodeURIComponent(externalVersion) + '/' + encodeURIComponent(book) + '/' + chapter);
+      const data = (body.verses || []).map((v: any) => ({
+        id: book + '.' + chapter + '.' + v.number,
+        reference: book + '.' + chapter + '.' + v.number,
+        number: String(v.number),
+        text: v.text || ''
+      }));
+      res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
+      return res.status(200).json({
+        data,
+        copyright: body.copyright || ('Tradução ' + externalVersion.toUpperCase() + ' — fornecida pela ABíbliaDigital'),
+        licenseUrl: 'https://abibliadigital.api.br/'
+      });
     }
 
     if (isOpenBible && action === 'books') {
