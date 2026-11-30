@@ -124,7 +124,7 @@ export default async function handler(req: any, res: any) {
       const mapped = (body.verses || []).map((v: any) => {
         const rawText = String(v.text || '');
         // A Mensagem pode agrupar vários versículos no mesmo bloco (ex.: 16-18).
-        const range = rawText.match(/^\s*(\d+)(?:\s*[-–]\s*(\d+))?\s+/);
+        const range = rawText.match(/^\\s*(\\d+)(?:\\s*[-–]\\s*(\\d+))?\\s+/);
         const first = range ? Number(range[1]) : Number(v.number);
         const last = range?.[2] ? Number(range[2]) : first;
         const number = range ? (last > first ? first + '-' + last : String(first)) : String(v.number);
@@ -134,17 +134,32 @@ export default async function handler(req: any, res: any) {
           number,
           first,
           last,
+          isRange: Boolean(range),
           text: range ? rawText.slice(range[0].length) : rawText
         };
       }).filter((v: any) => Number.isFinite(v.first) && v.first > 0);
 
-      // Remove registros individuais repetidos quando o mesmo trecho já veio
-      // dentro de um bloco agrupado. Mantém os blocos originais e sua ordem bíblica.
-      const grouped = mapped.filter((v: any) => v.last > v.first);
-      const data = mapped
-        .filter((v: any) => v.last > v.first || !grouped.some((g: any) => v.first >= g.first && v.first <= g.last))
-        .sort((a: any, b: any) => a.first - b.first || a.last - b.last)
-        .map(({ first, last, ...verse }: any) => verse);
+      // Une blocos agrupados sobrepostos e remove registros individuais já cobertos.
+      const ranges = mapped.filter((v: any) => v.isRange)
+        .sort((a: any, b: any) => a.first - b.first || b.last - a.last);
+      const grouped: any[] = [];
+      for (const range of ranges) {
+        const previous = grouped[grouped.length - 1];
+        if (!previous || range.first > previous.last) {
+          grouped.push({ ...range });
+        } else if (range.last > previous.last) {
+          previous.last = range.last;
+          previous.text = previous.text.trimEnd() + ' ' + range.text.trimStart();
+        }
+      }
+      const data = [
+        ...grouped.map((v: any) => {
+          const number = v.last > v.first ? v.first + '-' + v.last : String(v.first);
+          return { id: book + '.' + chapter + '.' + number, reference: book + '.' + chapter + '.' + number, number, text: v.text };
+        }),
+        ...mapped.filter((v: any) => !v.isRange && !grouped.some((g: any) => v.first >= g.first && v.first <= g.last))
+          .map(({ first, last, isRange, ...verse }: any) => verse)
+      ].sort((a: any, b: any) => Number(String(a.number).split('-')[0]) - Number(String(b.number).split('-')[0]));
       res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
       return res.status(200).json({
         data,
